@@ -1,6 +1,5 @@
 target/
 *.class
-*.db
 *.db-shm
 *.db-wal
 nbproject/private/

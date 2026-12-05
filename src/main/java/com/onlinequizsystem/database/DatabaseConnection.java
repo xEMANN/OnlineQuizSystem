@@ -9,7 +9,7 @@ public class DatabaseConnection {
 
     private DatabaseConnection() {
         try {
-            String url = "jdbc:sqlite:C:/Users/ECC/Documents/OnlineQuizSystem.db";
+            String url = "jdbc:sqlite:OnlineQuizSystem.db";
             connection = DriverManager.getConnection(url);
 
             System.out.println("Database Connected Successfully!");
