@@ -4,6 +4,8 @@
  */
 package com.onlinequizsystem.gui;
 
+import com.onlinequizsystem.gui.AdminDashboard;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ECC
@@ -163,7 +165,27 @@ public class AdminLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        String email = jTextField1.getText();
+String password = new String(jPasswordField1.getPassword());
+
+com.onlinequizsystem.database.UserDAO dao =
+        new com.onlinequizsystem.database.UserDAO();
+
+if (dao.login(email, password, "Admin")) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Login Successful!"
+    );
+AdminDashboard dashboard = new AdminDashboard();
+dashboard.setVisible(true);
+this.dispose();
+
+} else {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Invalid Email or Password!"
+    );
+}
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
