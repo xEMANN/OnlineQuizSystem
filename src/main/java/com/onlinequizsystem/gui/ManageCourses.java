@@ -262,6 +262,7 @@ public class ManageCourses extends javax.swing.JFrame {
         btnDelete3.setBorderPainted(false);
         btnDelete3.setContentAreaFilled(false);
         btnDelete3.setFocusPainted(false);
+        btnDelete3.addActionListener(this::btnDelete3ActionPerformed);
 
         btnEdit3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEdit3.setForeground(new java.awt.Color(153, 0, 153));
@@ -374,6 +375,10 @@ public class ManageCourses extends javax.swing.JFrame {
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnDelete3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDelete3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDelete3ActionPerformed
 
     /**
      * @param args the command line arguments
