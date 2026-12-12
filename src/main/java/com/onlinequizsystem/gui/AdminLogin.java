@@ -4,8 +4,6 @@
  */
 package com.onlinequizsystem.gui;
 
-import com.onlinequizsystem.gui.AdminDashboard;
-import javax.swing.JOptionPane;
 /**
  *
  * @author ECC
@@ -176,8 +174,7 @@ if (dao.login(email, password, "Admin")) {
     javax.swing.JOptionPane.showMessageDialog(
             this, "Login Successful!"
     );
-AdminDashboard dashboard = new AdminDashboard();
-dashboard.setVisible(true);
+
 this.dispose();
 
 } else {
