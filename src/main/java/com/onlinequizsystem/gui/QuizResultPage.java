@@ -33,11 +33,13 @@ public class QuizResultPage extends javax.swing.JPanel {
     public QuizResultPage() {
         initComponents();
         initPage();
+        applyColors();
     }
 
     public QuizResultPage(Student student) {
         initComponents();
         initPage();
+        applyColors();
         this.student = student;
     }
 
@@ -176,6 +178,41 @@ public class QuizResultPage extends javax.swing.JPanel {
         showEmptyState();
     }
 
+    /** Puts the purple of the other pages of the project on the design. */
+    private void applyColors() {
+        setBackground(new java.awt.Color(0xF4F6FB));
+
+        titleLabel.setForeground(Theme.TEXT);
+        subtitleLabel.setForeground(Theme.MUTED);
+        reviewTitleLabel.setForeground(Theme.TEXT);
+        summaryCard.setBackground(Theme.SURFACE);
+        quizTitleLabel.setForeground(Theme.TEXT);
+        finishedLabel.setForeground(Theme.MUTED);
+        scoreCaptionLabel.setForeground(Theme.MUTED);
+
+        gradeChip.setOpaque(true);
+        gradeChip.setBackground(Theme.PRIMARY_SOFT);
+        gradeChip.setForeground(Theme.PRIMARY);
+        correctChip.setOpaque(true);
+        correctChip.setBackground(Theme.GREY);
+        correctChip.setForeground(Theme.TEXT);
+
+        applyFonts(this);
+    }
+
+    /** Uses the same font as the other pages of the project. */
+    private void applyFonts(java.awt.Component component) {
+        java.awt.Font font = component.getFont();
+        if (font != null) {
+            component.setFont(new java.awt.Font(Theme.FAMILY, font.getStyle(), font.getSize()));
+        }
+        if (component instanceof java.awt.Container) {
+            for (java.awt.Component child : ((java.awt.Container) component).getComponents()) {
+                applyFonts(child);
+            }
+        }
+    }
+
     /** Opens the newest result of the student, or the empty message if there is none. */
     public void showLastResult() {
         if (student == null) {
@@ -240,7 +277,7 @@ public class QuizResultPage extends javax.swing.JPanel {
         reviewHost.setBounds(30, 294, 820, 306);
 
         reviewTitleLabel.setText("Answer review (" + result.getCorrectCount() + " of "
-                + result.getRecords().size() + " correct)");
+                + result.getMarkedCount() + " correct)");
         scoreLabel.setText(result.getPercentage() + "%");
         scoreLabel.setForeground(result.isPassed() ? Theme.SUCCESS : Theme.DANGER);
         scoreCaptionLabel.setText("Score: " + result.getScore() + " / " + result.getTotalPoints()
@@ -304,9 +341,11 @@ public class QuizResultPage extends javax.swing.JPanel {
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 130));
 
-        JLabel icon = new JLabel(record.isCorrect() ? "\u2714" : "\u2718");
+        JLabel icon = new JLabel(!record.isKnown() ? "\u2022"
+                : (record.isCorrect() ? "\u2714" : "\u2718"));
         icon.setFont(new Font("Dialog", Font.BOLD, 20));
-        icon.setForeground(record.isCorrect() ? Theme.SUCCESS : Theme.DANGER);
+        icon.setForeground(!record.isKnown() ? Theme.MUTED
+                : (record.isCorrect() ? Theme.SUCCESS : Theme.DANGER));
         icon.setPreferredSize(new Dimension(28, 28));
         icon.setVerticalAlignment(JLabel.TOP);
 
@@ -318,20 +357,32 @@ public class QuizResultPage extends javax.swing.JPanel {
                 + "</div></html>", Theme.BODY, Theme.TEXT);
         question.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel given = Theme.label("Your answer: " + record.getGivenAnswer(), Theme.SMALL,
-                record.isCorrect() ? Theme.SUCCESS : Theme.DANGER);
+        String givenText = record.getGivenAnswer().trim().isEmpty()
+                ? "Your answer: (not answered)"
+                : "Your answer: " + record.getGivenAnswer();
+        JLabel given = Theme.label(givenText, Theme.SMALL,
+                !record.isKnown() ? Theme.MUTED
+                        : (record.isCorrect() ? Theme.SUCCESS : Theme.DANGER));
         given.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         text.add(question);
         text.add(Box.createVerticalStrut(4));
         text.add(given);
 
-        if (!record.isCorrect()) {
+        if (record.isKnown() && !record.isCorrect()) {
             JLabel correct = Theme.label("Correct answer: " + record.getCorrectAnswer(), Theme.SMALL,
                     Theme.MUTED);
             correct.setAlignmentX(Component.LEFT_ALIGNMENT);
             text.add(Box.createVerticalStrut(2));
             text.add(correct);
+        }
+
+        if (!record.isKnown()) {
+            JLabel note = Theme.label("Written answer, not marked automatically.", Theme.SMALL,
+                    Theme.MUTED);
+            note.setAlignmentX(Component.LEFT_ALIGNMENT);
+            text.add(Box.createVerticalStrut(2));
+            text.add(note);
         }
 
         JLabel points = Theme.label("+" + record.getEarnedPoints() + " / " + record.getPoints(),
@@ -419,21 +470,24 @@ public class QuizResultPage extends javax.swing.JPanel {
 
     /** Colours and fonts used by the parts built in code. */
     private static final class Theme {
+        static final String FAMILY = "Segoe UI";
         static final Color TEXT = new Color(0x1B2333);
         static final Color MUTED = new Color(0x6B7488);
         static final Color SURFACE = Color.WHITE;
-        static final Color PRIMARY = new Color(0x9C1E9C);
-        static final Color PRIMARY_DARK = new Color(0x7A1A72);
+        static final Color PRIMARY = new Color(0x990099);
+        static final Color PRIMARY_DARK = new Color(0x7A007A);
+        static final Color PRIMARY_SOFT = new Color(0xF4E6F4);
+        static final Color GREY = new Color(0xEDF0F6);
         static final Color SUCCESS = new Color(0x18A56C);
         static final Color SUCCESS_SOFT = new Color(0xE3F6ED);
         static final Color DANGER = new Color(0xD93B45);
         static final Color DANGER_SOFT = new Color(0xFBE8E9);
         static final Color BORDER = new Color(0xE2E7F0);
 
-        static final Font H2 = new Font("Dialog", Font.BOLD, 18);
-        static final Font H3 = new Font("Dialog", Font.BOLD, 14);
-        static final Font BODY = new Font("Dialog", Font.PLAIN, 14);
-        static final Font SMALL = new Font("Dialog", Font.PLAIN, 12);
+        static final Font H2 = new Font(FAMILY, Font.BOLD, 18);
+        static final Font H3 = new Font(FAMILY, Font.BOLD, 14);
+        static final Font BODY = new Font(FAMILY, Font.PLAIN, 14);
+        static final Font SMALL = new Font(FAMILY, Font.PLAIN, 12);
 
         static JLabel label(String text, Font font, Color color) {
             JLabel label = new JLabel(text);

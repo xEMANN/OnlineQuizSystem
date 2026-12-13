@@ -36,11 +36,13 @@ public class TakeQuizPage extends javax.swing.JPanel {
     public TakeQuizPage() {
         initComponents();
         initPage();
+        applyColors();
     }
 
     public TakeQuizPage(Student student) {
         initComponents();
         initPage();
+        applyColors();
         this.student = student;
     }
 
@@ -235,6 +237,40 @@ public class TakeQuizPage extends javax.swing.JPanel {
         solvePanel.setVisible(false);
     }
 
+    /** Puts the purple of the other pages of the project on the design. */
+    private void applyColors() {
+        setBackground(new java.awt.Color(0xF4F6FB));
+
+        listTitleLabel.setForeground(Theme.TEXT);
+        listSubtitleLabel.setForeground(Theme.MUTED);
+        quizTitleLabel.setForeground(Theme.TEXT);
+        counterLabel.setForeground(Theme.MUTED);
+        timeCaptionLabel.setForeground(Theme.MUTED);
+        questionCard.setBackground(Theme.SURFACE);
+
+        previousButton.setBackground(Theme.GREY);
+        previousButton.setForeground(Theme.TEXT);
+        nextButton.setBackground(Theme.PRIMARY_SOFT);
+        nextButton.setForeground(Theme.PRIMARY);
+        submitButton.setBackground(Theme.PRIMARY);
+        submitButton.setForeground(java.awt.Color.WHITE);
+
+        applyFonts(this);
+    }
+
+    /** Uses the same font as the other pages of the project. */
+    private void applyFonts(java.awt.Component component) {
+        java.awt.Font font = component.getFont();
+        if (font != null) {
+            component.setFont(new java.awt.Font(Theme.FAMILY, font.getStyle(), font.getSize()));
+        }
+        if (component instanceof java.awt.Container) {
+            for (java.awt.Component child : ((java.awt.Container) component).getComponents()) {
+                applyFonts(child);
+            }
+        }
+    }
+
     private void showListState() {
         listPanel.setVisible(true);
         solvePanel.setVisible(false);
@@ -248,7 +284,7 @@ public class TakeQuizPage extends javax.swing.JPanel {
     /** Rebuilds the cards from QuizManager. */
     public void refreshQuizList() {
         quizGrid.removeAll();
-        List<Quiz> quizzes = QuizManager.getInstance().getQuizzes();
+        List<Quiz> quizzes = QuizManager.getInstance().getQuizzesFor(student);
 
         for (Quiz quiz : quizzes) {
             quizGrid.add(buildQuizCard(quiz));
@@ -319,7 +355,13 @@ public class TakeQuizPage extends javax.swing.JPanel {
         QuizAttempt attempt = manager.getCurrentAttempt();
         if (attempt == null) return;
 
-        startTimer(attempt.getQuiz().getTimeLimitMinutes());
+        if (attempt.getQuiz().getTimeLimitMinutes() > 0) {
+            startTimer(attempt.getQuiz().getTimeLimitMinutes());
+        } else {
+            stopTimer();
+            timerLabel.setText("--:--");
+            timerLabel.setForeground(Theme.MUTED);
+        }
         showQuestion();
         showSolveState();
     }
@@ -523,22 +565,23 @@ public class TakeQuizPage extends javax.swing.JPanel {
 
     /** Colours and fonts used by the parts built in code. */
     private static final class Theme {
+        static final String FAMILY = "Segoe UI";
         static final Color TEXT = new Color(0x1B2333);
         static final Color MUTED = new Color(0x6B7488);
         static final Color SURFACE = Color.WHITE;
-        static final Color PRIMARY = new Color(0x9C1E9C);
-        static final Color PRIMARY_DARK = new Color(0x7A1A72);
+        static final Color PRIMARY = new Color(0x990099);
+        static final Color PRIMARY_DARK = new Color(0x7A007A);
         static final Color PRIMARY_SOFT = new Color(0xF4E6F4);
         static final Color GREY = new Color(0xEDF0F6);
         static final Color BORDER = new Color(0xE2E7F0);
         static final Color DANGER = new Color(0xD93B45);
         static final Color AMBER = new Color(0xD98E0B);
 
-        static final Font H3 = new Font("Dialog", Font.BOLD, 14);
-        static final Font CARD_TITLE = new Font("Dialog", Font.BOLD, 14);
-        static final Font BODY = new Font("Dialog", Font.PLAIN, 14);
-        static final Font BODY_BIG = new Font("Dialog", Font.PLAIN, 16);
-        static final Font SMALL = new Font("Dialog", Font.PLAIN, 12);
+        static final Font H3 = new Font(FAMILY, Font.BOLD, 14);
+        static final Font CARD_TITLE = new Font(FAMILY, Font.BOLD, 14);
+        static final Font BODY = new Font(FAMILY, Font.PLAIN, 14);
+        static final Font BODY_BIG = new Font(FAMILY, Font.PLAIN, 16);
+        static final Font SMALL = new Font(FAMILY, Font.PLAIN, 12);
 
         static JLabel label(String text, Font font, Color color) {
             JLabel label = new JLabel(text);
