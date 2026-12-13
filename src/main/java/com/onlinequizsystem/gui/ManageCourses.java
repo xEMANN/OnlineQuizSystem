@@ -28,8 +28,8 @@ public class ManageCourses extends javax.swing.JFrame {
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         lblIcon = new javax.swing.JLabel();
-        lblTitle = new javax.swing.JLabel();
         lblSubtitle = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         btnAddCourse = new javax.swing.JButton();
         lblMyCourses = new javax.swing.JLabel();
         pnlCourse1 = new javax.swing.JPanel();
@@ -63,15 +63,15 @@ public class ManageCourses extends javax.swing.JFrame {
         lblIcon.setForeground(new java.awt.Color(255, 255, 255));
         lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-book-small.png"))); // NOI18N
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        lblTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblTitle.setText("Manage Courses");
-
         lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(255, 255, 255));
         lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblSubtitle.setText("Manage your courses");
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblTitle.setText("Manage Courses");
 
         javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
         pnlHeader.setLayout(pnlHeaderLayout);
@@ -80,23 +80,27 @@ public class ManageCourses extends javax.swing.JFrame {
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(lblIcon)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblTitle)
-                    .addComponent(lblSubtitle))
-                .addGap(16, 16, 16))
+                .addGap(477, 477, 477)
+                .addComponent(lblTitle)
+                .addGap(553, 553, 553))
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGap(521, 521, 521)
+                .addComponent(lblSubtitle)
+                .addContainerGap())
         );
         pnlHeaderLayout.setVerticalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addComponent(lblIcon))
-            .addGroup(pnlHeaderLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(lblTitle)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblSubtitle)
-                .addGap(22, 22, 22))
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addComponent(lblIcon)
+                        .addGap(80, 80, 80))
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addComponent(lblTitle)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblSubtitle)
+                        .addGap(26, 26, 26))))
         );
 
         btnAddCourse.setBackground(new java.awt.Color(153, 0, 153));
@@ -157,7 +161,7 @@ public class ManageCourses extends javax.swing.JFrame {
                 .addComponent(btnDelete1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnEdit1)
-                .addContainerGap(824, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlCourse1Layout.setVerticalGroup(
             pnlCourse1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -324,8 +328,9 @@ public class ManageCourses extends javax.swing.JFrame {
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMainLayout.createSequentialGroup()
                         .addComponent(btnAddCourse)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblMyCourses))
+                        .addGap(940, 940, 940)
+                        .addComponent(lblMyCourses)
+                        .addGap(32, 32, 32))
                     .addComponent(pnlCourse1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlCourse2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlCourse3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -357,15 +362,11 @@ public class ManageCourses extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(pnlMain, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 57, Short.MAX_VALUE))
+            .addComponent(pnlMain, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
