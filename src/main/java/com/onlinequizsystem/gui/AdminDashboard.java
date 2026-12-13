@@ -3,11 +3,23 @@ package com.onlinequizsystem.gui;
 public class AdminDashboard extends javax.swing.JFrame {
 
     public AdminDashboard() {
-        initComponents();
-        loadStatistics();
-    }
+    initComponents();
 
-   
+    lblTotalUsersCount.setText("Total Users");
+    lblTotalCoursesCount.setText("Total Courses");
+    lblTotalQuizzesCount.setText("Total Quizzes");
+    lblTotalAttemptsCount.setText("Total Attempts");
+
+    loadStatistics();
+
+    setLocationRelativeTo(null);
+}
+    private void styleCardLabel(javax.swing.JLabel label) {
+    label.setForeground(java.awt.Color.WHITE);
+    label.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+    label.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    label.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+}
 private void loadStatistics() {
 
     String sql = "SELECT "
@@ -19,49 +31,49 @@ private void loadStatistics() {
     try {
         java.sql.Connection con =
                 com.onlinequizsystem.database.DatabaseConnection
-                        .getInstance().getConnection();
+                .getInstance().getConnection();
 
         if (con == null) {
             javax.swing.JOptionPane.showMessageDialog(
-                    this, "Database connection failed!"
+                    this,
+                    "Database connection failed!"
             );
             return;
         }
 
-        try (java.sql.PreparedStatement stmt =
-                     con.prepareStatement(sql);
+        try (java.sql.PreparedStatement stmt = con.prepareStatement(sql);
              java.sql.ResultSet rs = stmt.executeQuery()) {
 
             if (rs.next()) {
-
                 lblTotalUsersCount.setText(
-                        String.valueOf(rs.getInt("totalUsers"))
-                );
+                            String.valueOf(rs.getInt("totalUsers"))
+                        );
 
                 lblTotalCoursesCount.setText(
-                        String.valueOf(rs.getInt("totalCourses"))
-                );
+                            String.valueOf(rs.getInt("totalCourses"))
+                        );
 
                 lblTotalQuizzesCount.setText(
-                        String.valueOf(rs.getInt("totalQuizzes"))
-                );
+                            String.valueOf(rs.getInt("totalQuizzes"))
+                        );
 
                 lblTotalAttemptsCount.setText(
-                        String.valueOf(rs.getInt("totalAttempts"))
-                );
+                            String.valueOf(rs.getInt("totalAttempts"))
+                        );
             }
         }
 
     } catch (java.sql.SQLException e) {
-
         e.printStackTrace();
 
         javax.swing.JOptionPane.showMessageDialog(
                 this,
-                "Error loading dashboard statistics: " + e.getMessage()
+                "Error loading statistics: " + e.getMessage()
         );
     }
 }
+
+
 
 
 
@@ -74,20 +86,20 @@ private void loadStatistics() {
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
+        users = new javax.swing.JLabel();
         lblTotalUsersCount = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
+        courses = new javax.swing.JLabel();
         lblTotalCoursesCount = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
+        quizzes = new javax.swing.JLabel();
         lblTotalQuizzesCount = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
+        attempts = new javax.swing.JLabel();
         lblTotalAttemptsCount = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jPanel6 = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
@@ -119,12 +131,12 @@ private void loadStatistics() {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(464, 464, 464))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(480, 480, 480)
+                .addGap(504, 504, 504)
                 .addComponent(jLabel2)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -143,11 +155,11 @@ private void loadStatistics() {
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/users-round.png"))); // NOI18N
 
-        lblTotalUsersCount.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalUsersCount.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotalUsersCount.setText("Total Users");
+        users.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        users.setForeground(new java.awt.Color(255, 255, 255));
+        users.setText("Total Users");
 
-        jLabel5.setText("0");
+        lblTotalUsersCount.setText("0");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -158,14 +170,14 @@ private void loadStatistics() {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblTotalUsersCount, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(users, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(12, 12, 12)))
                         .addGap(32, 32, 32))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(41, 41, 41))))
+                        .addComponent(lblTotalUsersCount)
+                        .addGap(76, 76, 76))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -173,21 +185,21 @@ private void loadStatistics() {
                 .addContainerGap()
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblTotalUsersCount)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addComponent(users)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTotalUsersCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         jPanel3.setBackground(new java.awt.Color(153, 0, 153));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/book-open.png"))); // NOI18N
 
-        lblTotalCoursesCount.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalCoursesCount.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotalCoursesCount.setText("Total Courses");
+        courses.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        courses.setForeground(new java.awt.Color(255, 255, 255));
+        courses.setText("Total Courses");
 
-        jLabel8.setText("0");
+        lblTotalCoursesCount.setText("0");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -197,14 +209,14 @@ private void loadStatistics() {
                 .addContainerGap(34, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(lblTotalCoursesCount)
+                        .addComponent(courses)
                         .addGap(28, 28, 28))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(67, 67, 67))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(48, 48, 48))))
+                        .addGap(48, 48, 48))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addComponent(lblTotalCoursesCount, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(65, 65, 65))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -212,9 +224,9 @@ private void loadStatistics() {
                 .addGap(12, 12, 12)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblTotalCoursesCount)
+                .addComponent(courses)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTotalCoursesCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
@@ -222,11 +234,11 @@ private void loadStatistics() {
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/clipboard-list.png"))); // NOI18N
 
-        lblTotalQuizzesCount.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalQuizzesCount.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotalQuizzesCount.setText("Total Quizzes");
+        quizzes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        quizzes.setForeground(new java.awt.Color(255, 255, 255));
+        quizzes.setText("Total Quizzes");
 
-        jLabel11.setText("0");
+        lblTotalQuizzesCount.setText("0");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -236,14 +248,14 @@ private void loadStatistics() {
                 .addContainerGap(32, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addComponent(lblTotalQuizzesCount)
+                        .addComponent(quizzes)
                         .addGap(30, 30, 30))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                         .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(49, 49, 49))))
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(68, 68, 68)
-                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTotalQuizzesCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -252,9 +264,9 @@ private void loadStatistics() {
                 .addGap(12, 12, 12)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblTotalQuizzesCount)
+                .addComponent(quizzes)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTotalQuizzesCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
@@ -262,28 +274,29 @@ private void loadStatistics() {
 
         jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/chart-no-axes-combined.png"))); // NOI18N
 
-        lblTotalAttemptsCount.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalAttemptsCount.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotalAttemptsCount.setText("Total Attempts");
+        attempts.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        attempts.setForeground(new java.awt.Color(255, 255, 255));
+        attempts.setText("Total Attempts");
 
-        jLabel14.setText("0");
+        lblTotalAttemptsCount.setText("0");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap(39, Short.MAX_VALUE)
+                .addGap(31, 31, 31)
+                .addComponent(attempts)
+                .addGap(0, 31, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                        .addComponent(lblTotalAttemptsCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(67, 67, 67))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
                         .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(60, 60, 60))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                        .addComponent(lblTotalAttemptsCount)
-                        .addGap(23, 23, 23))))
+                        .addGap(53, 53, 53))))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -291,9 +304,9 @@ private void loadStatistics() {
                 .addContainerGap()
                 .addComponent(jLabel12)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblTotalAttemptsCount)
+                .addComponent(attempts)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTotalAttemptsCount, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
@@ -309,9 +322,8 @@ private void loadStatistics() {
 
         jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/user-round-plus.png"))); // NOI18N
 
-        jButton1.setBackground(new java.awt.Color(153, 0, 153));
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setForeground(new java.awt.Color(153, 0, 153));
         jButton1.setText("Add User");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -344,9 +356,8 @@ private void loadStatistics() {
 
         jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/book-plus.png"))); // NOI18N
 
-        jButton2.setBackground(new java.awt.Color(153, 0, 153));
         jButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setForeground(new java.awt.Color(153, 0, 153));
         jButton2.setText("Add Course");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -379,9 +390,8 @@ private void loadStatistics() {
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/clipboard-pen.png"))); // NOI18N
 
-        jButton3.setBackground(new java.awt.Color(153, 0, 153));
         jButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setForeground(new java.awt.Color(153, 0, 153));
         jButton3.setText("Create Quiz");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -515,70 +525,41 @@ private void loadStatistics() {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        new AddCourse().setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+        new CreateQuizForm1().setVisible(true);
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(AdminDashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(AdminDashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(AdminDashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(AdminDashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new AdminDashboard().setVisible(true);
-            }
-        });
-    }
+    public static void main(String[] args) {
+    java.awt.EventQueue.invokeLater(() -> {
+        AdminDashboard dashboard = new AdminDashboard();
+        dashboard.setLocationRelativeTo(null);
+        dashboard.setVisible(true);
+    });
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel attempts;
+    private javax.swing.JLabel courses;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -594,5 +575,7 @@ private void loadStatistics() {
     private javax.swing.JLabel lblTotalCoursesCount;
     private javax.swing.JLabel lblTotalQuizzesCount;
     private javax.swing.JLabel lblTotalUsersCount;
+    private javax.swing.JLabel quizzes;
+    private javax.swing.JLabel users;
     // End of variables declaration//GEN-END:variables
 }

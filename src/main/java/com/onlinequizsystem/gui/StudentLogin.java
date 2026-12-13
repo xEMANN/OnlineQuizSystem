@@ -86,8 +86,8 @@ public class StudentLogin extends javax.swing.JFrame {
                         .addGap(28, 28, 28)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel3)
-                            .addComponent(emailField, javax.swing.GroupLayout.DEFAULT_SIZE, 163, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(emailField, javax.swing.GroupLayout.DEFAULT_SIZE, 193, Short.MAX_VALUE)
                             .addComponent(passwordField)))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(201, 201, 201)
@@ -151,7 +151,7 @@ public class StudentLogin extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this,
                 "Login Successful!");
 
-        // هنضيف فتح StudentDashboard بعد تصميم الصفحة
+
     } else {
         javax.swing.JOptionPane.showMessageDialog(this,
                 "Invalid email or password.");

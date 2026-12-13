@@ -12,6 +12,7 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     public CreateQuizForm1() {
         
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
        
         
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
