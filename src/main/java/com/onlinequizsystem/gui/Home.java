@@ -49,7 +49,6 @@ public class Home extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Online Quiz System");
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(1100, 700));
 
         jPanel1.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -97,16 +96,12 @@ public class Home extends javax.swing.JFrame {
         jButton3.setText("Admin");
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
-        jLabel4.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\Screenshot 2026-12-01 213037.png")); // NOI18N
         jLabel4.setText("jLabel4");
 
-        jLabel6.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\icons8-create-96.png")); // NOI18N
         jLabel6.setText("jLabel6");
 
-        jLabel7.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\icons8-solve-96.png")); // NOI18N
         jLabel7.setText("jLabel7");
 
-        jLabel8.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\icons8-report-card-96.png")); // NOI18N
         jLabel8.setText("jLabel8");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -167,7 +162,7 @@ public class Home extends javax.swing.JFrame {
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(53, 53, 53)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(82, 82, 82)
+                .addGap(205, 205, 205)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -182,7 +177,7 @@ public class Home extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(jLabel9)
                     .addComponent(jLabel10))
-                .addGap(0, 250, Short.MAX_VALUE))
+                .addGap(0, 127, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
