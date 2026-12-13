@@ -51,9 +51,7 @@ public class ViewResultsForm2 extends javax.swing.JFrame {
         jButton5 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
         setPreferredSize(new java.awt.Dimension(1100, 700));
-
 
         jScrollPane1.setPreferredSize(new java.awt.Dimension(1100, 700));
 
