@@ -29,6 +29,7 @@ public class ManageCourses extends javax.swing.JFrame {
         setTitle("Manage Courses");
 
         pnlMain.setBackground(new java.awt.Color(255, 255, 255));
+        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -76,12 +77,15 @@ public class ManageCourses extends javax.swing.JFrame {
                         .addGap(26, 26, 26))))
         );
 
+        pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1224, -1));
+
         btnAddCourse.setBackground(new java.awt.Color(153, 0, 153));
         btnAddCourse.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnAddCourse.setForeground(new java.awt.Color(255, 255, 255));
         btnAddCourse.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/book-plus.png"))); // NOI18N
         btnAddCourse.setText("Add Course ");
         btnAddCourse.addActionListener(this::btnAddCourseActionPerformed);
+        pnlMain.add(btnAddCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(1004, 131, 169, 48));
 
         btnBack.setBackground(new java.awt.Color(153, 0, 153));
         btnBack.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -89,6 +93,7 @@ public class ManageCourses extends javax.swing.JFrame {
         btnBack.setText("Back to Dashboard");
         btnBack.setBorderPainted(false);
         btnBack.addActionListener(this::btnBackActionPerformed);
+        pnlMain.add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 611, 202, 41));
 
         jPanel1.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -112,6 +117,8 @@ public class ManageCourses extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
+
+        pnlMain.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(52, 131, -1, -1));
 
         jPanel2.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -165,41 +172,7 @@ public class ManageCourses extends javax.swing.JFrame {
                 .addGap(0, 49, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
-        pnlMain.setLayout(pnlMainLayout);
-        pnlMainLayout.setHorizontalGroup(
-            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51))
-            .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addGap(490, 490, 490)
-                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addGap(216, 216, 216)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        pnlMainLayout.setVerticalGroup(
-            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlMainLayout.createSequentialGroup()
-                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
-                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(93, 93, 93)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(105, 105, 105)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(72, Short.MAX_VALUE))
-        );
+        pnlMain.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 272, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
