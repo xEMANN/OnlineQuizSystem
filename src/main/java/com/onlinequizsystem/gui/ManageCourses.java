@@ -1,10 +1,129 @@
 package com.onlinequizsystem.gui;
-
+import com.onlinequizsystem.database.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 public class ManageCourses extends javax.swing.JFrame {
+private int teacherId;
+private JTable tblCourses;
+private DefaultTableModel tableModel;
+private JScrollPane coursesScrollPane;
 
-    public ManageCourses() {
-        initComponents();
+   public ManageCourses(int teacherId) {
+    initComponents();
+
+    this.teacherId = teacherId;
+
+    setTitle("Manage Courses");
+    setSize(1224, 700);
+    setLocationRelativeTo(null);
+
+    setupCoursesTable();
+    loadTeacherCourses();
+}
+   
+   public void refreshCourses() {
+    loadTeacherCourses();
+    updateCoursesView();
+}
+   
+    private void updateCoursesView() {
+
+    boolean hasCourses = tableModel.getRowCount() > 0;
+
+    // Keep My Courses visible
+    jPanel1.setVisible(true);
+
+    // Show empty message only when there are no courses
+    jPanel2.setVisible(!hasCourses);
+
+    revalidate();
+    repaint();
+}
+    
+    private void setupCoursesTable() {
+
+    tableModel = new DefaultTableModel(
+        new String[]{"Course ID", "Course Name", "Description"}, 0
+    ) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    tblCourses = new JTable(tableModel);
+    tblCourses.setRowHeight(35);
+    tblCourses.setFont(new java.awt.Font("Segoe UI", 0, 14));
+
+    tblCourses.getTableHeader().setFont(
+        new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14)
+    );
+
+    coursesScrollPane = new JScrollPane(tblCourses);
+
+    pnlMain.add(
+        coursesScrollPane,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(
+            52, 210, 1120, 370
+        )
+    );
+
+    coursesScrollPane.setVisible(false);
+    jPanel2.setVisible(true);
+
+    pnlMain.revalidate();
+    pnlMain.repaint();
+}
+    
+    private void loadTeacherCourses() {
+
+    tableModel.setRowCount(0);
+
+    String sql =
+        "SELECT Course_id, Course_name, Description "
+      + "FROM Courses "
+      + "WHERE Teacher_id = ? "
+      + "ORDER BY Course_id";
+
+    try {
+        Connection con =
+            DatabaseConnection.getInstance().getConnection();
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, teacherId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    tableModel.addRow(new Object[]{
+                        rs.getInt("Course_id"),
+                        rs.getString("Course_name"),
+                        rs.getString("Description")
+                    });
+                }
+            }
+        }
+
+        updateCoursesView();
+
+    } catch (SQLException e) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Error loading courses: " + e.getMessage()
+        );
+
+        e.printStackTrace();
     }
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -20,7 +139,6 @@ public class ManageCourses extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -29,13 +147,11 @@ public class ManageCourses extends javax.swing.JFrame {
         setTitle("Manage Courses");
 
         pnlMain.setBackground(new java.awt.Color(255, 255, 255));
-        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(153, 0, 153));
 
         lblIcon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblIcon.setForeground(new java.awt.Color(255, 255, 255));
-        lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-book-small.png"))); // NOI18N
 
         lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(255, 255, 255));
@@ -77,15 +193,11 @@ public class ManageCourses extends javax.swing.JFrame {
                         .addGap(26, 26, 26))))
         );
 
-        pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1224, -1));
-
         btnAddCourse.setBackground(new java.awt.Color(153, 0, 153));
         btnAddCourse.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnAddCourse.setForeground(new java.awt.Color(255, 255, 255));
-        btnAddCourse.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/book-plus.png"))); // NOI18N
         btnAddCourse.setText("Add Course ");
         btnAddCourse.addActionListener(this::btnAddCourseActionPerformed);
-        pnlMain.add(btnAddCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(1004, 131, 169, 48));
 
         btnBack.setBackground(new java.awt.Color(153, 0, 153));
         btnBack.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
@@ -93,7 +205,6 @@ public class ManageCourses extends javax.swing.JFrame {
         btnBack.setText("Back to Dashboard");
         btnBack.setBorderPainted(false);
         btnBack.addActionListener(this::btnBackActionPerformed);
-        pnlMain.add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 611, 202, 41));
 
         jPanel1.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -118,11 +229,7 @@ public class ManageCourses extends javax.swing.JFrame {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        pnlMain.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(52, 131, -1, -1));
-
         jPanel2.setBackground(new java.awt.Color(153, 0, 153));
-
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/book-plus.png"))); // NOI18N
 
         jLabel3.setBackground(new java.awt.Color(255, 255, 255));
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -141,38 +248,62 @@ public class ManageCourses extends javax.swing.JFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 144, Short.MAX_VALUE)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 474, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(120, 120, 120))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(338, 338, 338)
-                        .addComponent(jLabel2))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(193, 193, 193)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(297, 297, 297)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(191, 191, 191)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 145, Short.MAX_VALUE)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 474, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(119, 119, 119))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jLabel2)
-                .addGap(29, 29, 29)
+                .addGap(57, 57, 57)
                 .addComponent(jLabel5)
-                .addGap(26, 26, 26)
+                .addGap(31, 31, 31)
                 .addComponent(jLabel3)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 49, Short.MAX_VALUE))
+                .addGap(0, 59, Short.MAX_VALUE))
         );
 
-        pnlMain.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 272, -1, -1));
+        javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
+        pnlMain.setLayout(pnlMainLayout);
+        pnlMainLayout.setHorizontalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(52, 52, 52)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(778, 778, 778)
+                .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(216, 216, 216)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(490, 490, 490)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        pnlMainLayout.setVerticalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(93, 93, 93)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(105, 105, 105)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -194,18 +325,21 @@ public class ManageCourses extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnAddCourseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCourseActionPerformed
-        // TODO add your handling code here:
+        AddCourse addCourse = new AddCourse(this);
+    addCourse.setLocationRelativeTo(this);
+    addCourse.setVisible(true);
     }//GEN-LAST:event_btnAddCourseActionPerformed
 
     public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(() -> new ManageCourses().setVisible(true));
+        java.awt.EventQueue.invokeLater(() ->
+    new ManageCourses(0).setVisible(true)
+);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddCourse;
     private javax.swing.JButton btnBack;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;

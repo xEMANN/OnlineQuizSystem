@@ -1,6 +1,4 @@
-
 package com.onlinequizsystem.database;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -46,4 +44,64 @@ public class UserDAO {
             return false;
         }
     }
+    
+    
+public ResultSet getUser(String email, String password, String role)
+        throws SQLException {
+
+    String sql = "SELECT User_id, Name, Email FROM Users "
+               + "WHERE TRIM(Email) = ? "
+               + "AND Password = ? "
+               + "AND TRIM(Role) = ?";
+
+    Connection connection =
+            DatabaseConnection.getInstance().getConnection();
+
+    PreparedStatement statement =
+            connection.prepareStatement(sql);
+
+    statement.setString(1, email.trim());
+    statement.setString(2, password.trim());
+    statement.setString(3, role.trim());
+
+    return statement.executeQuery();
+}
+
+public int getTeacherId(String email, String password) {
+
+    String sql = "SELECT User_id FROM Users "
+               + "WHERE TRIM(Email) = ? "
+               + "AND Password = ? "
+               + "AND TRIM(Role) = 'Teacher'";
+
+    try {
+        Connection connection =
+                DatabaseConnection.getInstance().getConnection();
+
+        PreparedStatement statement =
+                connection.prepareStatement(sql);
+
+        statement.setString(1, email.trim());
+        statement.setString(2, password.trim());
+
+        ResultSet result = statement.executeQuery();
+
+        if (result.next()) {
+            int id = result.getInt("User_id");
+            result.close();
+            statement.close();
+            return id;
+        }
+
+        result.close();
+        statement.close();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return -1;
+}
+
+    
 }

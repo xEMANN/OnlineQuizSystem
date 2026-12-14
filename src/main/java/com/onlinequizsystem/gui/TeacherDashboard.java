@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.onlinequizsystem.gui;
-
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ELBATOOL
@@ -15,9 +16,12 @@ public class TeacherDashboard extends javax.swing.JFrame {
     /**
      * Creates new form TeacherDashboard
      */
-    public TeacherDashboard() {
-        initComponents();
-    }
+private int teacherId;
+
+public TeacherDashboard(int teacherId) {
+    initComponents();
+    this.teacherId = teacherId;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -40,6 +44,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -88,6 +93,8 @@ public class TeacherDashboard extends javax.swing.JFrame {
                 .addGap(18, 18, 18))
         );
 
+        getContentPane().add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1102, -1));
+
         btnMyStudents.setBackground(new java.awt.Color(153, 0, 153));
         btnMyStudents.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnMyStudents.setForeground(new java.awt.Color(255, 255, 255));
@@ -97,6 +104,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
         btnMyStudents.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnMyStudents.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnMyStudents.addActionListener(this::btnMyStudentsActionPerformed);
+        getContentPane().add(btnMyStudents, new org.netbeans.lib.awtextra.AbsoluteConstraints(73, 208, 408, 128));
 
         btnManageCourses.setBackground(new java.awt.Color(153, 0, 153));
         btnManageCourses.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -107,6 +115,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
         btnManageCourses.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnManageCourses.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnManageCourses.addActionListener(this::btnManageCoursesActionPerformed);
+        getContentPane().add(btnManageCourses, new org.netbeans.lib.awtextra.AbsoluteConstraints(73, 468, 408, 134));
 
         btnManageQuizzes.setBackground(new java.awt.Color(153, 0, 153));
         btnManageQuizzes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -117,6 +126,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
         btnManageQuizzes.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnManageQuizzes.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnManageQuizzes.addActionListener(this::btnManageQuizzesActionPerformed);
+        getContentPane().add(btnManageQuizzes, new org.netbeans.lib.awtextra.AbsoluteConstraints(595, 208, 431, 128));
 
         btnViewResults1.setBackground(new java.awt.Color(153, 0, 153));
         btnViewResults1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -127,6 +137,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
         btnViewResults1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnViewResults1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnViewResults1.addActionListener(this::btnViewResults1ActionPerformed);
+        getContentPane().add(btnViewResults1, new org.netbeans.lib.awtextra.AbsoluteConstraints(595, 468, 431, 134));
 
         btnLogout.setBackground(new java.awt.Color(153, 0, 153));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -134,43 +145,7 @@ public class TeacherDashboard extends javax.swing.JFrame {
         btnLogout.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\log-out.png")); // NOI18N
         btnLogout.setText("Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlHeader, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(73, 73, 73)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnMyStudents, javax.swing.GroupLayout.PREFERRED_SIZE, 408, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnManageCourses, javax.swing.GroupLayout.PREFERRED_SIZE, 408, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnManageQuizzes, javax.swing.GroupLayout.PREFERRED_SIZE, 431, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnViewResults1, javax.swing.GroupLayout.PREFERRED_SIZE, 431, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(76, 76, 76))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(486, 486, 486)
-                .addComponent(btnLogout)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(75, 75, 75)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnMyStudents, javax.swing.GroupLayout.DEFAULT_SIZE, 128, Short.MAX_VALUE)
-                    .addComponent(btnManageQuizzes))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 132, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnManageCourses, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnViewResults1, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(56, 56, 56)
-                .addComponent(btnLogout)
-                .addGap(16, 16, 16))
-        );
+        getContentPane().add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(486, 658, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -180,7 +155,10 @@ public class TeacherDashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_btnMyStudentsActionPerformed
 
     private void btnManageCoursesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageCoursesActionPerformed
-        openManageCourses();
+        ManageCourses manageCourses = new ManageCourses(teacherId);
+    manageCourses.setLocationRelativeTo(null);
+    manageCourses.setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_btnManageCoursesActionPerformed
 
     private void btnManageQuizzesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageQuizzesActionPerformed
@@ -188,42 +166,49 @@ public class TeacherDashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_btnManageQuizzesActionPerformed
 
     private void btnViewResults1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewResults1ActionPerformed
-        javax.swing.JOptionPane.showMessageDialog(this, "View Results is not connected yet.");
+         ViewResultsForm2 viewResults = new ViewResultsForm2();
+
+         viewResults.setLocationRelativeTo(null);
+         viewResults.setVisible(true);
+
+         this.dispose();
     }//GEN-LAST:event_btnViewResults1ActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
-        dispose();
-        new Home().setVisible(true);
+        int choice = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (choice == JOptionPane.YES_OPTION) {
+
+        Home home = new Home();
+        home.setLocationRelativeTo(null);
+        home.setVisible(true);
+
+        this.dispose();
+    }
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void openManageCourses() {
-        new ManageCourses().setVisible(true);
+        ManageCourses manageCourses = new ManageCourses(teacherId);
+        manageCourses.setLocationRelativeTo(null);
+        manageCourses.setVisible(true);
     }
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TeacherDashboard().setVisible(true));
-    }
+    java.awt.EventQueue.invokeLater(() -> {
+        new TeacherDashboard(0).setVisible(true);
+    });
+
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogout;

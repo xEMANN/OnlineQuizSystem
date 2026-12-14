@@ -1,29 +1,134 @@
 package com.onlinequizsystem.gui;
-
-
-/**
- *
- * @author elamir
- */
 public class CreateQuizForm1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateQuizForm1.class.getName());
 
     public CreateQuizForm1() {
-        
-        initComponents();
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-       
-        
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+
+    initComponents();
+
+    loadCourses();
+    updateQuestionType();
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    jComboBox1ActionPerformed(null);
+
+    jTable1.setModel(new javax.swing.table.DefaultTableModel(
         new Object[][] {},
         new String[] {
             "Question", "Type", "Option A", "Option B",
-            "Option C", "Option D", "Correct Answer"
+            "Option C", "Option D", "Correct Answer", "Model Answer"
         }
     ));
-       setLocationRelativeTo(null);
+
+    setLocationRelativeTo(null);
+}
+    
+    private void loadCourses() {
+
+    cmbCourse.removeAllItems();
+
+    String sql = "SELECT Course_id, Course_name FROM Courses ORDER BY Course_name";
+
+    try {
+        java.sql.Connection con =
+            com.onlinequizsystem.database.DatabaseConnection
+                .getInstance().getConnection();
+
+        java.sql.PreparedStatement pst = con.prepareStatement(sql);
+        java.sql.ResultSet rs = pst.executeQuery();
+
+        while (rs.next()) {
+            int courseId = rs.getInt("Course_id");
+            String courseName = rs.getString("Course_name");
+
+            // Display ID with name to identify the selected course
+            cmbCourse.addItem(courseId + " - " + courseName);
+        }
+
+        rs.close();
+        pst.close();
+
+        cmbCourse.setSelectedIndex(-1);
+
+        if (cmbCourse.getItemCount() == 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "No courses found. Please add a course first."
+            );
+        }
+
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Error loading courses: " + e.getMessage()
+        );
     }
+}
+    private void updateQuestionType() {
+
+    // Get selected question type
+    Object selected = jComboBox1.getSelectedItem();
+    String type = (selected == null) ? "" : selected.toString().trim();
+
+    // Remove the dash before the question type, if exists
+    type = type.replaceFirst("^[\\-\\s]+", "");
+
+    boolean isMCQ = type.equalsIgnoreCase("Multiple Choice");
+    boolean isTF = type.equalsIgnoreCase("True / False");
+    boolean isShort = type.equalsIgnoreCase("Short Answer");
+
+    // ==============================
+    // Option Labels
+    // ==============================
+    jLabel6.setVisible(isMCQ);   // Option A
+    jLabel7.setVisible(isMCQ);   // Option B
+    jLabel9.setVisible(isMCQ);   // Option C
+    jLabel10.setVisible(isMCQ);  // Option D
+
+    // ==============================
+    // Option Text Fields
+    // ==============================
+    jTextField3.setVisible(isMCQ); // Option A
+    jTextField6.setVisible(isMCQ); // Option B
+    jTextField4.setVisible(isMCQ); // Option C
+    jTextField5.setVisible(isMCQ); // Option D
+
+    // ==============================
+    // Correct Answer
+    // ==============================
+    jLabel12.setVisible(isMCQ || isTF);
+    jComboBox2.setVisible(isMCQ || isTF);
+
+    // ==============================
+    // Model Answer
+    // ==============================
+    lblModelAnswer.setVisible(isShort);
+    txtModelAnswer.setVisible(isShort);
+
+    // ==============================
+    // Correct Answer Choices
+    // ==============================
+    jComboBox2.removeAllItems();
+
+    if (isMCQ) {
+        jComboBox2.addItem("A");
+        jComboBox2.addItem("B");
+        jComboBox2.addItem("C");
+        jComboBox2.addItem("D");
+    } 
+    else if (isTF) {
+        jComboBox2.addItem("True");
+        jComboBox2.addItem("False");
+    }
+
+    // Refresh the form
+    revalidate();
+    repaint();
+}
 
    
     @SuppressWarnings("unchecked")
@@ -35,7 +140,6 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jTextField2 = new javax.swing.JTextField();
         jComboBox1 = new javax.swing.JComboBox<>();
@@ -64,6 +168,11 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
         jComboBox2 = new javax.swing.JComboBox<>();
+        cmbCourse = new javax.swing.JComboBox<>();
+        jLabel13 = new javax.swing.JLabel();
+        txtDuration = new javax.swing.JTextField();
+        lblModelAnswer = new javax.swing.JLabel();
+        txtModelAnswer = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -74,8 +183,8 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jPanel2.setMinimumSize(new java.awt.Dimension(1100, 700));
         jPanel2.setPreferredSize(new java.awt.Dimension(1100, 700));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(153, 0, 153));
         jPanel1.setPreferredSize(new java.awt.Dimension(700, 1100));
@@ -84,76 +193,55 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Create New Quiz");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 20, 300, 40));
-
-        jPanel2.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, 1219, 71));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 10, 300, 40));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel2.setText(" Quiz Title :");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 85, 121, 22));
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(389, 88, 279, -1));
+        jLabel2.setText("Duration (Minutes) :");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setText("Subject:");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(256, 122, 104, -1));
 
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(389, 126, 279, -1));
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- Multiple Choice", "- True / False", "- Short Answer" }));
         jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(736, 240, -1, -1));
 
         jLabel4.setBackground(new java.awt.Color(102, 0, 153));
         jLabel4.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
-        jLabel4.setText("Question Type");
-        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 237, 134, 22));
+        jLabel4.setText("Question Type :");
 
         jSeparator2.setBackground(new java.awt.Color(204, 0, 204));
         jSeparator2.setForeground(new java.awt.Color(204, 0, 204));
-        jPanel2.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 168, 1233, 6));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         jLabel5.setText("Question :");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(83, 236, 98, 26));
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jScrollPane2.setViewportView(jTextArea1);
 
-        jPanel2.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(219, 236, 289, 26));
-
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setText("Option A");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(47, 282, -1, -1));
 
         jTextField3.addActionListener(this::jTextField3ActionPerformed);
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(153, 294, 214, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setText("Option B");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(379, 290, 87, -1));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setText("Option C");
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(48, 316, -1, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel10.setText("Option D");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(385, 316, -1, 22));
 
         jTextField4.addActionListener(this::jTextField4ActionPerformed);
-        jPanel2.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(471, 319, 205, -1));
-        jPanel2.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(153, 319, 214, -1));
-        jPanel2.add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(472, 294, 205, -1));
 
-        jButton1.setBackground(new java.awt.Color(204, 0, 204));
+        jButton1.setBackground(new java.awt.Color(153, 0, 153));
         jButton1.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
         jButton1.setText("+ Add Question");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 374, 160, 36));
 
-        jPanel3.setBackground(new java.awt.Color(204, 0, 204));
+        jPanel3.setBackground(new java.awt.Color(153, 0, 153));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel8.setText("Add Question");
@@ -174,13 +262,10 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
                 .addGap(0, 6, Short.MAX_VALUE))
         );
 
-        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 180, -1, -1));
-
         jSeparator3.setBackground(new java.awt.Color(153, 0, 153));
         jSeparator3.setForeground(new java.awt.Color(153, 0, 153));
-        jPanel2.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 428, 1233, -1));
 
-        jPanel4.setBackground(new java.awt.Color(204, 0, 204));
+        jPanel4.setBackground(new java.awt.Color(153, 0, 153));
 
         jLabel11.setBackground(new java.awt.Color(204, 0, 153));
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -202,8 +287,6 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jPanel2.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 437, -1, 43));
-
         jTable1.setAutoCreateRowSorter(true);
         jTable1.setForeground(new java.awt.Color(51, 51, 51));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -220,27 +303,182 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
         jTable1.setShowGrid(true);
         jScrollPane4.setViewportView(jTable1);
 
-        jPanel2.add(jScrollPane4, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 498, 605, 133));
-
         jButton2.setBackground(new java.awt.Color(153, 0, 102));
         jButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jButton2.setLabel("Save Quiz");
         jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(701, 516, 178, 45));
 
         jButton3.setBackground(new java.awt.Color(153, 0, 102));
         jButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jButton3.setLabel("Clear Fields");
         jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(707, 573, 178, 47));
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         jLabel12.setText("Correct Answer");
-        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(38, 377, -1, -1));
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A", "B", "C", "D" }));
         jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
-        jPanel2.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(186, 374, 108, 36));
+
+        cmbCourse.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel13.setText("Quiz Title :");
+
+        lblModelAnswer.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblModelAnswer.setText("Model Answer :");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1219, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 1233, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, 1233, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 605, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(111, 111, 111)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 279, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel2)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtDuration, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(106, 106, 106)
+                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel10)
+                                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(5, 5, 5)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel9)
+                                .addGap(32, 32, 32)
+                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblModelAnswer)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtModelAnswer, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel6))
+                        .addGap(98, 98, 98)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(49, 49, 49)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel12)
+                                .addGap(18, 18, 18)
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDuration, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(cmbCourse, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 6, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel6)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel7)
+                            .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel12)
+                            .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel9)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(33, 33, 33)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtModelAnswer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblModelAnswer))
+                .addGap(18, 18, 18)
+                .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(9, 9, 9)
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))))
+        );
 
         jScrollPane1.setViewportView(jPanel2);
 
@@ -278,87 +516,376 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        String quizTitle = jTextField1.getText().trim();
-        String subject = jTextField2.getText().trim();
+      String quizTitle = jTextField2.getText().trim();
+    String durationText = txtDuration.getText().trim();
 
-        javax.swing.table.DefaultTableModel model =
+    Object selectedCourse = cmbCourse.getSelectedItem();
+
+    javax.swing.table.DefaultTableModel model =
         (javax.swing.table.DefaultTableModel) jTable1.getModel();
 
-        if (quizTitle.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Please enter Quiz Title.");
-            return;
+    // Validate Quiz Title
+    if (quizTitle.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Please enter Quiz Title."
+        );
+        return;
+    }
+
+    // Validate Course
+    if (selectedCourse == null) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Please select a course."
+        );
+        return;
+    }
+
+    // Get Course ID from ComboBox
+    int courseId;
+
+    try {
+        String courseItem = selectedCourse.toString();
+        courseId = Integer.parseInt(
+            courseItem.substring(0, courseItem.indexOf(" - "))
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Invalid course selection."
+        );
+        return;
+    }
+
+    // Validate Duration
+    int duration;
+
+    try {
+        duration = Integer.parseInt(durationText);
+
+        if (duration <= 0) {
+            throw new NumberFormatException();
         }
 
-        if (subject.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Please enter Subject.");
-            return;
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Duration must be a positive number."
+        );
+        return;
+    }
+
+    // Validate Questions
+    if (model.getRowCount() == 0) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Please add at least one question."
+        );
+        return;
+    }
+
+    java.sql.Connection con = null;
+
+    try {
+        con = com.onlinequizsystem.database.DatabaseConnection
+                .getInstance().getConnection();
+
+        if (con == null) {
+            throw new java.sql.SQLException("Database connection is unavailable.");
         }
 
-        if (model.getRowCount() == 0) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Please add at least one question.");
-            return;
+        // Start transaction
+        con.setAutoCommit(false);
+
+        // 1. Insert Quiz
+        String quizSQL =
+            "INSERT INTO Quizzes (Title, Duration, Course_id, Status) "
+            + "VALUES (?, ?, ?, ?)";
+
+        java.sql.PreparedStatement quizPst =
+            con.prepareStatement(quizSQL);
+
+        quizPst.setString(1, quizTitle);
+        quizPst.setInt(2, duration);
+        quizPst.setInt(3, courseId);
+        quizPst.setString(4, "Active");
+
+        quizPst.executeUpdate();
+        quizPst.close();
+
+        // Get the new Quiz ID
+        int quizId;
+
+        try (java.sql.Statement stmt = con.createStatement();
+             java.sql.ResultSet rs =
+                 stmt.executeQuery("SELECT last_insert_rowid()")) {
+
+            if (!rs.next()) {
+                throw new java.sql.SQLException("Could not get Quiz ID.");
+            }
+
+            quizId = rs.getInt(1);
         }
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-            "Quiz saved successfully!\n"
-            + "Quiz Title: " + quizTitle
-            + "\nSubject: " + subject
-            + "\nNumber of Questions: " + model.getRowCount());
-    }//GEN-LAST:event_jButton2ActionPerformed
+        // 2. Insert Questions
+        String questionSQL =
+            "INSERT INTO Questions "
+            + "(Quiz_id, Question_text, Question_type, Correct_answer) "
+            + "VALUES (?, ?, ?, ?)";
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String question = jTextArea1.getText().trim();
-        String type = jComboBox1.getSelectedItem().toString();
-        String optionA = jTextField3.getText().trim();
-        String optionB = jTextField6.getText().trim();
-        String optionC = jTextField4.getText().trim();
-        String optionD = jTextField5.getText().trim();
-        String answer = jComboBox2.getSelectedItem().toString();
+        // 3. Insert Options
+        String optionSQL =
+            "INSERT INTO Options (Question_id, Option_text, Is_correct) "
+            + "VALUES (?, ?, ?)";
 
-        // Check question
-        if (question.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Please enter the question.");
-            return;
-        }
+        for (int i = 0; i < model.getRowCount(); i++) {
 
-        // Check question type
-        if (type.startsWith("-")) {
-            type = type.substring(1).trim();
-        }
+            String question = String.valueOf(model.getValueAt(i, 0));
+            String type = String.valueOf(model.getValueAt(i, 1));
 
-        // Check options for Multiple Choice
-        if (type.equals("Multiple Choice")) {
-            if (optionA.isEmpty() || optionB.isEmpty()
-                || optionC.isEmpty() || optionD.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                    "Please fill in all four options.");
-                return;
+            String optionA = String.valueOf(model.getValueAt(i, 2));
+            String optionB = String.valueOf(model.getValueAt(i, 3));
+            String optionC = String.valueOf(model.getValueAt(i, 4));
+            String optionD = String.valueOf(model.getValueAt(i, 5));
+
+            String correctAnswer = String.valueOf(model.getValueAt(i, 6));
+            String modelAnswer = String.valueOf(model.getValueAt(i, 7));
+
+            String correctAnswerText = "";
+
+            // Determine the actual correct answer text
+            if (type.equals("Multiple Choice")) {
+
+                switch (correctAnswer) {
+                    case "A":
+                        correctAnswerText = optionA;
+                        break;
+                    case "B":
+                        correctAnswerText = optionB;
+                        break;
+                    case "C":
+                        correctAnswerText = optionC;
+                        break;
+                    case "D":
+                        correctAnswerText = optionD;
+                        break;
+                    default:
+                        throw new java.sql.SQLException(
+                            "Invalid correct answer for question " + (i + 1)
+                        );
+                }
+
+            } else if (type.equals("True / False")) {
+
+                correctAnswerText = correctAnswer;
+
+            } else if (type.equals("Short Answer")) {
+
+                correctAnswerText = modelAnswer;
+            }
+
+            // Insert Question
+            java.sql.PreparedStatement questionPst =
+                con.prepareStatement(questionSQL);
+
+            questionPst.setInt(1, quizId);
+            questionPst.setString(2, question);
+            questionPst.setString(3, type);
+            questionPst.setString(4, correctAnswerText);
+
+            questionPst.executeUpdate();
+            questionPst.close();
+
+            // Get Question ID
+            int questionId;
+
+            try (java.sql.Statement stmt = con.createStatement();
+                 java.sql.ResultSet rs =
+                     stmt.executeQuery("SELECT last_insert_rowid()")) {
+
+                if (!rs.next()) {
+                    throw new java.sql.SQLException(
+                        "Could not get Question ID."
+                    );
+                }
+
+                questionId = rs.getInt(1);
+            }
+
+            // Insert MCQ Options
+            if (type.equals("Multiple Choice")) {
+
+                String[] options = {
+                    optionA, optionB, optionC, optionD
+                };
+
+                String[] letters = {"A", "B", "C", "D"};
+
+                for (int j = 0; j < options.length; j++) {
+
+                    java.sql.PreparedStatement optionPst =
+                        con.prepareStatement(optionSQL);
+
+                    optionPst.setInt(1, questionId);
+                    optionPst.setString(2, options[j]);
+                    optionPst.setInt(
+                        3,
+                        letters[j].equals(correctAnswer) ? 1 : 0
+                    );
+
+                    optionPst.executeUpdate();
+                    optionPst.close();
+                }
+            }
+
+            // Insert True / False Options
+            else if (type.equals("True / False")) {
+
+                String[] options = {"True", "False"};
+
+                for (String option : options) {
+
+                    java.sql.PreparedStatement optionPst =
+                        con.prepareStatement(optionSQL);
+
+                    optionPst.setInt(1, questionId);
+                    optionPst.setString(2, option);
+                    optionPst.setInt(
+                        3,
+                        option.equals(correctAnswer) ? 1 : 0
+                    );
+
+                    optionPst.executeUpdate();
+                    optionPst.close();
+                }
             }
         }
 
-        // Add question to table
-        javax.swing.table.DefaultTableModel model =
-        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+        // Commit all changes
+        con.commit();
+        con.setAutoCommit(true);
 
-        model.addRow(new Object[]{
-            question, type, optionA, optionB,
-            optionC, optionD, answer
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Quiz saved successfully!\n"
+            + "Quiz ID: " + quizId
+            + "\nQuiz Title: " + quizTitle
+            + "\nNumber of Questions: " + model.getRowCount()
+        );
+
+        // Clear form after successful save
+        jTextField2.setText("");
+        txtDuration.setText("");
+        cmbCourse.setSelectedIndex(-1);
+        model.setRowCount(0);
+
+    } catch (Exception e) {
+
+        // Rollback if anything goes wrong
+        if (con != null) {
+            try {
+                con.rollback();
+                con.setAutoCommit(true);
+            } catch (java.sql.SQLException rollbackError) {
+                rollbackError.printStackTrace();
+            }
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Error saving Quiz: " + e.getMessage()
+        );
+
+        e.printStackTrace();
+    }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+         String question = jTextArea1.getText().trim();
+
+         String type = String.valueOf(jComboBox1.getSelectedItem())
+            .replace("-", "").trim();
+
+         String optionA = jTextField3.getText().trim();
+         String optionB = jTextField6.getText().trim();
+         String optionC = jTextField4.getText().trim();
+         String optionD = jTextField5.getText().trim();
+
+         String correctAnswer = "";
+         String modelAnswer = "";
+
+// Validate question
+         if (question.isEmpty()) {
+             javax.swing.JOptionPane.showMessageDialog(
+                 this, "Please enter the question."
+           );
+             return;
+           }
+
+// Multiple Choice
+        if (type.equals("Multiple Choice")) {
+
+             if (optionA.isEmpty() || optionB.isEmpty()
+                   || optionC.isEmpty() || optionD.isEmpty()) {
+
+                javax.swing.JOptionPane.showMessageDialog(
+                     this, "Please fill in all four options."
+            );
+                return;
+        }
+
+            correctAnswer = String.valueOf(jComboBox2.getSelectedItem());
+
+}
+
+// True / False
+            else if (type.equals("True / False")) {
+
+               correctAnswer = String.valueOf(jComboBox2.getSelectedItem());
+
+            }
+
+// Short Answer
+            else if (type.equals("Short Answer")) {
+
+                  modelAnswer = txtModelAnswer.getText().trim();
+
+                      if (modelAnswer.isEmpty()) {
+                          javax.swing.JOptionPane.showMessageDialog(
+                             this, "Please enter the model answer."
+                        );
+                             return;
+                   }
+           }
+
+// Add question to table
+            javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+            model.addRow(new Object[]{
+            question,
+            type,
+            optionA,
+            optionB,
+            optionC,
+            optionD,
+            correctAnswer,
+             modelAnswer
         });
 
-        // Clear question fields
-        jTextArea1.setText("");
-        jTextField3.setText("");
-        jTextField6.setText("");
-        jTextField4.setText("");
-        jTextField5.setText("");
-        jComboBox2.setSelectedIndex(0);
+// Clear question fields
+           jTextArea1.setText("");
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-            "Question added successfully!");
+           jTextField3.setText("");
+           jTextField6.setText("");
+           jTextField4.setText("");
+           jTextField5.setText("");
+
+           txtModelAnswer.setText("");
+
+           if (jComboBox2.getItemCount() > 0) {
+              jComboBox2.setSelectedIndex(0);
+            }
+
+           javax.swing.JOptionPane.showMessageDialog(
+              this, "Question added successfully!"
+            ); 
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
@@ -370,23 +897,7 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField3ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        String type = jComboBox1.getSelectedItem().toString();
-
-        boolean isMCQ = type.contains("Multiple Choice");
-        boolean isTF = type.contains("True / False");
-        boolean isShort = type.contains("Short Answer");
-
-        jLabel4.setVisible(isMCQ);
-        jLabel5.setVisible(isMCQ);
-        jLabel6.setVisible(isMCQ);
-        jLabel7.setVisible(isMCQ);
-
-        jTextField2.setVisible(isMCQ);
-        jTextField3.setVisible(isMCQ);
-        jTextField4.setVisible(isMCQ);
-        jTextField5.setVisible(isMCQ);
-
-        jComboBox2.setVisible(isMCQ || isTF);
+          updateQuestionType();
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
@@ -419,6 +930,7 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cmbCourse;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
@@ -428,6 +940,7 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -447,11 +960,13 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JTextField jTextField5;
     private javax.swing.JTextField jTextField6;
+    private javax.swing.JLabel lblModelAnswer;
+    private javax.swing.JTextField txtDuration;
+    private javax.swing.JTextField txtModelAnswer;
     // End of variables declaration//GEN-END:variables
 }

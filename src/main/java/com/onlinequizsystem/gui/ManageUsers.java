@@ -1,13 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package com.onlinequizsystem.gui;
 
-/**
- *
- * @author 96659
- */
+package com.onlinequizsystem.gui;
+import com.onlinequizsystem.database.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
 public class ManageUsers extends javax.swing.JFrame {
 private void loadUsers() {
 
@@ -72,7 +70,8 @@ private void loadUsers() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        setMinimumSize(new java.awt.Dimension(1100, 700));
+        setPreferredSize(new java.awt.Dimension(1100, 700));
 
         tblUsers.setBackground(new java.awt.Color(153, 0, 153));
         tblUsers.setModel(new javax.swing.table.DefaultTableModel(
@@ -85,8 +84,6 @@ private void loadUsers() {
         ));
         jScrollPane1.setViewportView(tblUsers);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(126, 253, 827, -1));
-
         btnAddUser.setBackground(new java.awt.Color(153, 0, 153));
         btnAddUser.setText("Add User");
         btnAddUser.addActionListener(new java.awt.event.ActionListener() {
@@ -94,7 +91,6 @@ private void loadUsers() {
                 btnAddUserActionPerformed(evt);
             }
         });
-        getContentPane().add(btnAddUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(799, 146, 154, 72));
 
         btnEditUser.setBackground(new java.awt.Color(153, 0, 153));
         btnEditUser.setText("Edit User");
@@ -103,7 +99,6 @@ private void loadUsers() {
                 btnEditUserActionPerformed(evt);
             }
         });
-        getContentPane().add(btnEditUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 150, 147, 72));
 
         btnDeleteUser.setBackground(new java.awt.Color(153, 0, 153));
         btnDeleteUser.setText("Delete User");
@@ -112,7 +107,6 @@ private void loadUsers() {
                 btnDeleteUserActionPerformed(evt);
             }
         });
-        getContentPane().add(btnDeleteUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(126, 146, 141, 72));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -125,8 +119,6 @@ private void loadUsers() {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 300, -1, -1));
-
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -137,8 +129,6 @@ private void loadUsers() {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
-
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 300, -1, -1));
 
         jPanel3.setBackground(new java.awt.Color(153, 0, 153));
 
@@ -151,7 +141,7 @@ private void loadUsers() {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(425, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(419, 419, 419))
         );
@@ -163,225 +153,91 @@ private void loadUsers() {
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1100, -1));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 1100, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(610, 610, 610))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 664, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 79, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnAddUser, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEditUser, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDeleteUser, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(187, 187, 187))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(49, 49, 49)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(btnAddUser, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(57, 57, 57)
+                        .addComponent(btnEditUser, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(45, 45, 45)
+                        .addComponent(btnDeleteUser, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAddUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddUserActionPerformed
-        javax.swing.JTextField txtName = new javax.swing.JTextField();
-javax.swing.JTextField txtEmail = new javax.swing.JTextField();
-javax.swing.JPasswordField txtPassword = new javax.swing.JPasswordField();
+        AddUser addUserPanel = new AddUser();
 
-String[] roles = {"Student", "Teacher"};
+    javax.swing.JFrame frame = new javax.swing.JFrame("Add User");
 
-javax.swing.JComboBox<String> cmbRole =
-        new javax.swing.JComboBox<>(roles);
+    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+    frame.setContentPane(addUserPanel);
 
-Object[] fields = {
-    "Name:", txtName,
-    "Email:", txtEmail,
-    "Password:", txtPassword,
-    "Role:", cmbRole
-};
-
-int result = javax.swing.JOptionPane.showConfirmDialog(
-        this,
-        fields,
-        "Add New User",
-        javax.swing.JOptionPane.OK_CANCEL_OPTION
-);
-
-if (result == javax.swing.JOptionPane.OK_OPTION) {
-
-    String name = txtName.getText().trim();
-    String email = txtEmail.getText().trim();
-    String password = new String(txtPassword.getPassword()).trim();
-    String role = cmbRole.getSelectedItem().toString();
-
-    if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Please fill all fields!"
-        );
-        return;
-    }
-
-    try {
-        java.sql.Connection con =
-                com.onlinequizsystem.database.DatabaseConnection
-                .getInstance().getConnection();
-
-        String sql = "INSERT INTO Users (Name, Email, Password, Role) VALUES (?, ?, ?, ?)";
-
-        java.sql.PreparedStatement stmt = con.prepareStatement(sql);
-
-        stmt.setString(1, name);
-        stmt.setString(2, email);
-        stmt.setString(3, password);
-        stmt.setString(4, role);
-
-        stmt.executeUpdate();
-        stmt.close();
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "User Added Successfully!"
-        );
-
-        loadUsers();
-
-    } catch (java.sql.SQLException e) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Error: " + e.getMessage()
-        );
-    }
-}
+    frame.setSize(1100, 700);
+    frame.setLocationRelativeTo(null);
+    frame.setResizable(false);
+    frame.setVisible(true);
     }//GEN-LAST:event_btnAddUserActionPerformed
 
     private void btnEditUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditUserActionPerformed
-        int selectedRow = tblUsers.getSelectedRow();
+         EditUser editUserPanel = new EditUser();
 
-if (selectedRow == -1) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Please select a user first!"
-    );
-    return;
-}
+    javax.swing.JFrame frame = new javax.swing.JFrame("Edit User");
 
-int userId = Integer.parseInt(
-        tblUsers.getValueAt(selectedRow, 0).toString()
-);
+    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+    frame.setContentPane(editUserPanel);
 
-String oldName = tblUsers.getValueAt(selectedRow, 1).toString();
-String oldEmail = tblUsers.getValueAt(selectedRow, 2).toString();
-String oldRole = tblUsers.getValueAt(selectedRow, 3).toString();
-
-javax.swing.JTextField txtName = new javax.swing.JTextField(oldName);
-javax.swing.JTextField txtEmail = new javax.swing.JTextField(oldEmail);
-
-String[] roles = {"Student", "Teacher"};
-
-javax.swing.JComboBox<String> cmbRole =
-        new javax.swing.JComboBox<>(roles);
-
-cmbRole.setSelectedItem(oldRole);
-
-Object[] fields = {
-    "Name:", txtName,
-    "Email:", txtEmail,
-    "Role:", cmbRole
-};
-
-int result = javax.swing.JOptionPane.showConfirmDialog(
-        this,
-        fields,
-        "Edit User",
-        javax.swing.JOptionPane.OK_CANCEL_OPTION
-);
-
-if (result == javax.swing.JOptionPane.OK_OPTION) {
-
-    String name = txtName.getText().trim();
-    String email = txtEmail.getText().trim();
-    String role = cmbRole.getSelectedItem().toString();
-
-    if (name.isEmpty() || email.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Please fill all fields!"
-        );
-        return;
-    }
-
-    try {
-        java.sql.Connection con =
-                com.onlinequizsystem.database.DatabaseConnection
-                .getInstance().getConnection();
-
-        String sql = "UPDATE Users SET Name = ?, Email = ?, Role = ? WHERE User_id = ?";
-
-        java.sql.PreparedStatement stmt = con.prepareStatement(sql);
-
-        stmt.setString(1, name);
-        stmt.setString(2, email);
-        stmt.setString(3, role);
-        stmt.setInt(4, userId);
-
-        stmt.executeUpdate();
-        stmt.close();
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "User Updated Successfully!"
-        );
-
-        loadUsers();
-
-    } catch (java.sql.SQLException e) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Error: " + e.getMessage()
-        );
-    }
-}
+    frame.setSize(1100, 700);
+    frame.setLocationRelativeTo(null);
+    frame.setResizable(false);
+    frame.setVisible(true);
     }//GEN-LAST:event_btnEditUserActionPerformed
 
     private void btnDeleteUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteUserActionPerformed
-        int selectedRow = tblUsers.getSelectedRow();
+        DeleteUser deleteUserPanel = new DeleteUser();
 
-if (selectedRow == -1) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Please select a user first!"
-    );
-    return;
-}
+    javax.swing.JFrame frame = new javax.swing.JFrame("Delete User");
 
-int userId = Integer.parseInt(
-        tblUsers.getValueAt(selectedRow, 0).toString()
-);
-String selectedRole =
-        tblUsers.getValueAt(selectedRow, 3).toString();
+    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+    frame.setContentPane(deleteUserPanel);
 
-if (selectedRole.equalsIgnoreCase("Admin")) {
-
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Admin account cannot be deleted!"
-    );
-
-    return;
-}
-int confirm = javax.swing.JOptionPane.showConfirmDialog(
-        this,
-        "Are you sure you want to delete this user?",
-        "Confirm Delete",
-        javax.swing.JOptionPane.YES_NO_OPTION
-);
-
-if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-
-    try {
-        java.sql.Connection con =
-                com.onlinequizsystem.database.DatabaseConnection
-                .getInstance().getConnection();
-
-        String sql = "DELETE FROM Users WHERE User_id = ?";
-
-        java.sql.PreparedStatement stmt = con.prepareStatement(sql);
-
-        stmt.setInt(1, userId);
-
-        stmt.executeUpdate();
-        stmt.close();
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "User Deleted Successfully!"
-        );
-
-        loadUsers();
-
-    } catch (java.sql.SQLException e) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Cannot delete this user: " + e.getMessage()
-        );
-    }
-}
+    frame.setSize(1100, 700);
+    frame.setLocationRelativeTo(null);
+    frame.setResizable(false);
+    frame.setVisible(true);
     }//GEN-LAST:event_btnDeleteUserActionPerformed
 
     /**

@@ -8,7 +8,8 @@ import java.util.Map;
 import javax.swing.JOptionPane;
 public class AddCourse extends javax.swing.JFrame {
    private Map<String, Integer> teacherIds = new HashMap<>();
-
+   private ManageCourses manageCourses;
+   
 public AddCourse() {
     initComponents();
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -16,6 +17,10 @@ public AddCourse() {
     loadTeachers();
 }
 
+public AddCourse(ManageCourses manageCourses) {
+    this();
+    this.manageCourses = manageCourses;
+}
 
 private void loadTeachers() {
 
@@ -314,13 +319,15 @@ private void loadTeachers() {
         }
 
         JOptionPane.showMessageDialog(
-                this,
-                "Course added successfully!"
-        );
+    this,
+    "Course added successfully!"
+);
 
-        jTextField1.setText("");
-        jTextField2.setText("");
-        cmbTeacher.setSelectedIndex(-1);
+if (manageCourses != null) {
+    manageCourses.refreshCourses();
+}
+
+this.dispose();
 
     } catch (SQLException e) {
         e.printStackTrace();
