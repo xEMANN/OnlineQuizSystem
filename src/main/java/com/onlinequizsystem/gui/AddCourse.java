@@ -321,6 +321,7 @@ private void loadTeachers() {
         JOptionPane.showMessageDialog(
     this,
     "Course added successfully!"
+                
 );
 
 if (manageCourses != null) {
@@ -341,7 +342,12 @@ this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        this.dispose();
+        if (manageCourses != null) {
+        manageCourses.setLocationRelativeTo(null);
+        manageCourses.setVisible(true);
+    }
+
+    this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 public static void main(String[] args) {
     java.awt.EventQueue.invokeLater(() -> {
