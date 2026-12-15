@@ -1,129 +1,116 @@
 package com.onlinequizsystem.gui;
+
 import com.onlinequizsystem.database.DatabaseConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+
 public class ManageCourses extends javax.swing.JFrame {
-private int teacherId;
-private JTable tblCourses;
-private DefaultTableModel tableModel;
-private JScrollPane coursesScrollPane;
 
-   public ManageCourses(int teacherId) {
-    initComponents();
+    private int teacherId;
+    private DefaultTableModel tableModel;
 
-    this.teacherId = teacherId;
+    public ManageCourses(int teacherId) {
+        initComponents();
 
-    setTitle("Manage Courses");
-    setSize(1224, 700);
-    setLocationRelativeTo(null);
+        this.teacherId = teacherId;
 
-    setupCoursesTable();
-    loadTeacherCourses();
-}
-   
-   public void refreshCourses() {
-    loadTeacherCourses();
-    updateCoursesView();
-}
-   
-    private void updateCoursesView() {
+        setTitle("Manage Courses");
+        setSize(1224, 700);
+        setLocationRelativeTo(null);
 
-    boolean hasCourses = tableModel.getRowCount() > 0;
+        setupCoursesTable();
+        loadTeacherCourses();
+    }
 
-    // Keep My Courses visible
-    jPanel1.setVisible(true);
-
-    // Show empty message only when there are no courses
-    jPanel2.setVisible(!hasCourses);
-
-    revalidate();
-    repaint();
-}
-    
+    // Configure the JTable already created in NetBeans Design
     private void setupCoursesTable() {
 
-    tableModel = new DefaultTableModel(
-        new String[]{"Course ID", "Course Name", "Description"}, 0
-    ) {
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
-        }
-    };
+        tableModel = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{
+                "CourseID",
+                "CourseName",
+                "StudentsNumber",
+                "Description"
+            }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
-    tblCourses = new JTable(tableModel);
-    tblCourses.setRowHeight(35);
-    tblCourses.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        // Use the existing JTable from the Design
+        jTable2.setModel(tableModel);
 
-    tblCourses.getTableHeader().setFont(
-        new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14)
-    );
+        jTable2.setRowHeight(35);
+        jTable2.setFont(new java.awt.Font("Segoe UI", 0, 14));
 
-    coursesScrollPane = new JScrollPane(tblCourses);
+        jTable2.getTableHeader().setFont(
+            new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14)
+        );
+    }
 
-    pnlMain.add(
-        coursesScrollPane,
-        new org.netbeans.lib.awtextra.AbsoluteConstraints(
-            52, 210, 1120, 370
-        )
-    );
-
-    coursesScrollPane.setVisible(false);
-    jPanel2.setVisible(true);
-
-    pnlMain.revalidate();
-    pnlMain.repaint();
-}
-    
+    // Load courses belonging to the logged-in teacher
     private void loadTeacherCourses() {
 
-    tableModel.setRowCount(0);
+        tableModel.setRowCount(0);
 
-    String sql =
-        "SELECT Course_id, Course_name, Description "
-      + "FROM Courses "
-      + "WHERE Teacher_id = ? "
-      + "ORDER BY Course_id";
+        String sql =
+            "SELECT c.Course_id, c.Course_name, " +
+            "COUNT(DISTINCT e.Student_id) AS StudentsNumber, " +
+            "c.Description " +
+            "FROM Courses c " +
+            "LEFT JOIN Enrollments e ON c.Course_id = e.Course_id " +
+            "WHERE c.Teacher_id = ? " +
+            "GROUP BY c.Course_id, c.Course_name, c.Description " +
+            "ORDER BY c.Course_id";
 
-    try {
-        Connection con =
-            DatabaseConnection.getInstance().getConnection();
+        try {
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            Connection con =
+                DatabaseConnection.getInstance().getConnection();
 
-            ps.setInt(1, teacherId);
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-            try (ResultSet rs = ps.executeQuery()) {
+                ps.setInt(1, teacherId);
 
-                while (rs.next()) {
+                try (ResultSet rs = ps.executeQuery()) {
 
-                    tableModel.addRow(new Object[]{
-                        rs.getInt("Course_id"),
-                        rs.getString("Course_name"),
-                        rs.getString("Description")
-                    });
+                    while (rs.next()) {
+
+                        tableModel.addRow(new Object[]{
+                            rs.getInt("Course_id"),
+                            rs.getString("Course_name"),
+                            rs.getInt("StudentsNumber"),
+                            rs.getString("Description")
+                        });
+                    }
                 }
             }
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Error loading courses: " + e.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+            e.printStackTrace();
         }
-
-        updateCoursesView();
-
-    } catch (SQLException e) {
-
-        JOptionPane.showMessageDialog(
-            this,
-            "Error loading courses: " + e.getMessage()
-        );
-
-        e.printStackTrace();
     }
-}
+
+    // Refresh the table after adding a course
+    public void refreshCourses() {
+        loadTeacherCourses();
+    }
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -138,10 +125,8 @@ private JScrollPane coursesScrollPane;
         btnBack = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Manage Courses");
@@ -229,50 +214,19 @@ private JScrollPane coursesScrollPane;
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanel2.setBackground(new java.awt.Color(153, 0, 153));
-
-        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("You haven't added any courses yet , Start by adding your first course");
-
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("                      Add Your First Course+");
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("Not Courses Yet");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 144, Short.MAX_VALUE)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 474, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(120, 120, 120))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(297, 297, 297)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(191, 191, 191)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(57, 57, 57)
-                .addComponent(jLabel5)
-                .addGap(31, 31, 31)
-                .addComponent(jLabel3)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 59, Short.MAX_VALUE))
-        );
+        jTable2.setBackground(new java.awt.Color(153, 0, 153));
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "CourseID", "CourseName", "StudentsNumber", "Description"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
         pnlMain.setLayout(pnlMainLayout);
@@ -280,16 +234,20 @@ private JScrollPane coursesScrollPane;
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(778, 778, 778)
-                .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(216, 216, 216)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(490, 490, 490)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(52, 52, 52)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(778, 778, 778)
+                        .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(507, 507, 507)
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 737, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(235, 235, 235))
         );
         pnlMainLayout.setVerticalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -299,10 +257,11 @@ private JScrollPane coursesScrollPane;
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddCourse, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(93, 93, 93)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(105, 105, 105)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(41, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -321,11 +280,16 @@ private JScrollPane coursesScrollPane;
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
+        TeacherDashboard dashboard = new TeacherDashboard(teacherId);
+
+        dashboard.setLocationRelativeTo(null);
+        dashboard.setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnAddCourseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCourseActionPerformed
-        AddCourse addCourse = new AddCourse(this);
+    AddCourse addCourse = new AddCourse(this);
     addCourse.setLocationRelativeTo(this);
     addCourse.setVisible(true);
     }//GEN-LAST:event_btnAddCourseActionPerformed
@@ -340,11 +304,9 @@ private JScrollPane coursesScrollPane;
     private javax.swing.JButton btnAddCourse;
     private javax.swing.JButton btnBack;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblIcon;
     private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTitle;
