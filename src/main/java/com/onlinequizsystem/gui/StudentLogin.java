@@ -169,12 +169,18 @@ public class StudentLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
-       String email = emailField.getText().trim();
+       
+
+    String email = emailField.getText().trim();
     String password = new String(passwordField.getPassword());
 
     if (email.isEmpty() || password.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Please enter email and password.");
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Please enter email and password."
+        );
+
         return;
     }
 
@@ -184,14 +190,29 @@ public class StudentLogin extends javax.swing.JFrame {
     boolean isValid = userDAO.login(email, password, "Student");
 
     if (isValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Login Successful!");
 
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Login Successful!"
+        );
+
+        // Save logged-in student's email
+        StudentDashboardDesign.loggedInEmail = email;
+
+        // Open Student Dashboard
+        new StudentDashboardDesign().setVisible(true);
+
+        // Close Login page
+        this.dispose();
 
     } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Invalid email or password.");
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Invalid email or password."
+        );
     }
+
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void emailFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emailFieldActionPerformed
