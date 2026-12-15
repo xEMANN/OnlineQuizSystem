@@ -1,6 +1,4 @@
 package com.onlinequizsystem.gui;
-import com.onlinequizsystem.Factory.Question;
-import com.onlinequizsystem.Factory.QuestionFactory;
 public class CreateQuizForm1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateQuizForm1.class.getName());
@@ -799,133 +797,95 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-         
+         String question = jTextArea1.getText().trim();
 
-    String question = jTextArea1.getText().trim();
-
-    String type = String.valueOf(jComboBox1.getSelectedItem())
+         String type = String.valueOf(jComboBox1.getSelectedItem())
             .replace("-", "").trim();
 
-    String optionA = jTextField3.getText().trim();
-    String optionB = jTextField6.getText().trim();
-    String optionC = jTextField4.getText().trim();
-    String optionD = jTextField5.getText().trim();
+         String optionA = jTextField3.getText().trim();
+         String optionB = jTextField6.getText().trim();
+         String optionC = jTextField4.getText().trim();
+         String optionD = jTextField5.getText().trim();
 
-    String correctAnswer = "";
-    String modelAnswer = "";
+         String correctAnswer = "";
+         String modelAnswer = "";
 
-    // Validate Question
-    if (question.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Please enter the question."
-        );
-        return;
-    }
+// Validate question
+         if (question.isEmpty()) {
+             javax.swing.JOptionPane.showMessageDialog(
+                 this, "Please enter the question."
+           );
+             return;
+           }
 
-    // Multiple Choice
-    if (type.equals("Multiple Choice")) {
+// Multiple Choice
+        if (type.equals("Multiple Choice")) {
 
-        if (optionA.isEmpty() || optionB.isEmpty()
-                || optionC.isEmpty() || optionD.isEmpty()) {
+             if (optionA.isEmpty() || optionB.isEmpty()
+                   || optionC.isEmpty() || optionD.isEmpty()) {
 
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Please fill in all four options."
+                javax.swing.JOptionPane.showMessageDialog(
+                     this, "Please fill in all four options."
             );
-            return;
+                return;
         }
 
-        correctAnswer = String.valueOf(
-                jComboBox2.getSelectedItem()
-        );
+            correctAnswer = String.valueOf(jComboBox2.getSelectedItem());
 
-        if (jComboBox2.getSelectedItem() == null) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Please select the correct answer."
-            );
-            return;
-        }
-    }
+}
 
-    // True / False
-    else if (type.equals("True / False")) {
+// True / False
+            else if (type.equals("True / False")) {
 
-        if (jComboBox2.getSelectedItem() == null) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Please select the correct answer."
-            );
-            return;
-        }
+               correctAnswer = String.valueOf(jComboBox2.getSelectedItem());
 
-        correctAnswer = String.valueOf(
-                jComboBox2.getSelectedItem()
-        );
-    }
+            }
 
-    // Short Answer
-    else if (type.equals("Short Answer")) {
+// Short Answer
+            else if (type.equals("Short Answer")) {
 
-        modelAnswer = txtModelAnswer.getText().trim();
+                  modelAnswer = txtModelAnswer.getText().trim();
 
-        if (modelAnswer.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Please enter the model answer."
-            );
-            return;
-        }
-    }
+                      if (modelAnswer.isEmpty()) {
+                          javax.swing.JOptionPane.showMessageDialog(
+                             this, "Please enter the model answer."
+                        );
+                             return;
+                   }
+           }
 
-    else {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Please select a valid question type."
-        );
-        return;
-    }
-
-    // Create Question using Factory Pattern
-    String[] options = {
-        optionA, optionB, optionC, optionD
-    };
-
-    Question newQuestion = QuestionFactory.createQuestion(
-            type,
-            question,
-            options,
-            correctAnswer,
-            modelAnswer
-    );
-
-    // Add Question to Table
-    javax.swing.table.DefaultTableModel model =
+// Add question to table
+            javax.swing.table.DefaultTableModel model =
             (javax.swing.table.DefaultTableModel) jTable1.getModel();
 
-    model.addRow(new Object[]{
-        newQuestion.getQuestionText(),
-        newQuestion.getQuestionType(),
-        newQuestion.getOptionA(),
-        newQuestion.getOptionB(),
-        newQuestion.getOptionC(),
-        newQuestion.getOptionD(),
-        newQuestion.getCorrectAnswer(),
-        newQuestion.getModelAnswer()
-    });
+            model.addRow(new Object[]{
+            question,
+            type,
+            optionA,
+            optionB,
+            optionC,
+            optionD,
+            correctAnswer,
+             modelAnswer
+        });
 
-    // Clear Question Fields
-    jTextArea1.setText("");
+// Clear question fields
+           jTextArea1.setText("");
 
-    jTextField3.setText("");
-    jTextField6.setText("");
-    jTextField4.setText("");
-    jTextField5.setText("");
+           jTextField3.setText("");
+           jTextField6.setText("");
+           jTextField4.setText("");
+           jTextField5.setText("");
 
-    txtModelAnswer.setText("");
+           txtModelAnswer.setText("");
 
-    if (jComboBox2.getItemCount() > 0) {
-        jComboBox2.setSelectedIndex(0);
-    }
+           if (jComboBox2.getItemCount() > 0) {
+              jComboBox2.setSelectedIndex(0);
+            }
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Question added successfully!"
-    ); 
+           javax.swing.JOptionPane.showMessageDialog(
+              this, "Question added successfully!"
+            ); 
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
