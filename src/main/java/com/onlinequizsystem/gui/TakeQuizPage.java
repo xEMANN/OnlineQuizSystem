@@ -1,5 +1,7 @@
 package com.onlinequizsystem.gui;
 
+import javax.swing.JOptionPane;
+
 public class TakeQuizPage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TakeQuizPage.class.getName());
@@ -50,11 +52,12 @@ public class TakeQuizPage extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(66, 0, 99));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Showcard Gothic", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Online Quiz System");
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Welcome, Start Your Quiz Now!");
 
@@ -67,10 +70,10 @@ public class TakeQuizPage extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel1)
-                        .addGap(431, 431, 431))
+                        .addGap(410, 410, 410))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(420, 420, 420))))
+                        .addComponent(jLabel2)
+                        .addGap(454, 454, 454))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -99,6 +102,7 @@ public class TakeQuizPage extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(102, 0, 102));
 
         jPanel4.setBackground(new java.awt.Color(243, 234, 251));
+        jPanel4.setToolTipText("");
 
         jLabel6.setFont(new java.awt.Font("SansSerif", 2, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(102, 0, 102));
@@ -375,7 +379,22 @@ public class TakeQuizPage extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        submitQuiz(false);
+        int resultId = saveResult();
+
+    if (resultId == -1) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to save quiz result!"
+        );
+        return;
+    }
+
+    QuizResult resultPage = new QuizResult(studentId, resultId);
+
+    resultPage.setLocationRelativeTo(null);
+    resultPage.setVisible(true);
+
+    this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     public static void main(String args[]) {

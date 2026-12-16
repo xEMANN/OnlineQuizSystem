@@ -1,212 +1,395 @@
 package com.onlinequizsystem.gui;
-import javax.swing.JFrame;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
-
+import com.onlinequizsystem.database.DatabaseConnection;
 public class TeacherDashboard extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TeacherDashboard.class.getName());
-
-private int teacherId;
+    private static final java.util.logging.Logger logger =
+    java.util.logging.Logger.getLogger(TeacherDashboard.class.getName());
+     private int teacherId;
 
 public TeacherDashboard(int teacherId) {
     initComponents();
+
     this.teacherId = teacherId;
+
+    setLocationRelativeTo(null);
+
+    loadRecentQuizzes();
 }
+
+private void loadRecentQuizzes() {
+
+    DefaultTableModel model =
+            (DefaultTableModel) jTable1.getModel();
+
+    model.setRowCount(0);
+
+    String sql =
+            "SELECT q.Quiz_id, q.Title, c.Course_name, " +
+            "COUNT(qu.Question_id) AS QuestionCount " +
+            "FROM Quizzes q " +
+            "JOIN Courses c ON q.Course_id = c.Course_id " +
+            "LEFT JOIN Questions qu ON q.Quiz_id = qu.Quiz_id " +
+            "WHERE c.Teacher_id = ? " +
+            "GROUP BY q.Quiz_id, q.Title, c.Course_name " +
+            "ORDER BY q.Quiz_id DESC " +
+            "LIMIT 10";
+
+    try {
+        Connection con =
+                DatabaseConnection.getInstance().getConnection();
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            pst.setInt(1, teacherId);
+
+            try (ResultSet rs = pst.executeQuery()) {
+
+                while (rs.next()) {
+                    model.addRow(new Object[]{
+                        rs.getString("Title"),
+                        rs.getString("Course_name"),
+                        rs.getInt("QuestionCount")
+                    });
+                }
+            }
+        }
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Error loading recent quizzes: " + e.getMessage()
+        );
+    }
+}
+   
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlHeader = new javax.swing.JPanel();
-        lblSystem = new javax.swing.JLabel();
-        lblWelcome = new javax.swing.JLabel();
-        lblSubtitle = new javax.swing.JLabel();
-        btnMyStudents = new javax.swing.JButton();
-        btnManageCourses = new javax.swing.JButton();
-        btnManageQuizzes = new javax.swing.JButton();
-        btnViewResults1 = new javax.swing.JButton();
-        btnLogout = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(255, 255, 255));
-        setMinimumSize(new java.awt.Dimension(1102, 700));
-        setPreferredSize(new java.awt.Dimension(1102, 700));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        pnlHeader.setBackground(new java.awt.Color(153, 0, 153));
+        jPanel3.setBackground(new java.awt.Color(66, 0, 99));
 
-        lblSystem.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        lblSystem.setForeground(new java.awt.Color(255, 255, 255));
-        lblSystem.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblSystem.setText("Online Quiz System");
+        jLabel1.setFont(new java.awt.Font("Showcard Gothic", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Teacher Dashboard");
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblWelcome.setText("Welcome, Teacher!");
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("Online Quiz System");
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        lblSubtitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblSubtitle.setText("Manage your courses, students and quizzes.");
+        jPanel2.setBackground(new java.awt.Color(102, 0, 102));
 
-        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
-        pnlHeader.setLayout(pnlHeaderLayout);
-        pnlHeaderLayout.setHorizontalGroup(
-            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlHeaderLayout.createSequentialGroup()
-                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlHeaderLayout.createSequentialGroup()
-                        .addGap(454, 454, 454)
-                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblWelcome)
-                            .addGroup(pnlHeaderLayout.createSequentialGroup()
-                                .addComponent(lblSystem, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))))
-                    .addGroup(pnlHeaderLayout.createSequentialGroup()
-                        .addGap(414, 414, 414)
-                        .addComponent(lblSubtitle)))
+        jButton1.setBackground(new java.awt.Color(66, 0, 99));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("My Students");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jButton2.setBackground(new java.awt.Color(66, 0, 99));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setText("Manage Courses");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jButton3.setBackground(new java.awt.Color(66, 0, 99));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setText("Manage Quizzes");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        jButton5.setBackground(new java.awt.Color(66, 0, 99));
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("View Results");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
+        jButton6.setBackground(new java.awt.Color(66, 0, 99));
+        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(255, 255, 255));
+        jButton6.setText("Back");
+        jButton6.addActionListener(this::jButton6ActionPerformed);
+
+        jButton7.setBackground(new java.awt.Color(66, 0, 99));
+        jButton7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton7.setForeground(new java.awt.Color(255, 255, 255));
+        jButton7.setText("Logout");
+        jButton7.addActionListener(this::jButton7ActionPerformed);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(19, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(16, 16, 16)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(17, Short.MAX_VALUE)))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(55, 55, 55)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(99, 99, 99)
+                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(511, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(123, 123, 123)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(581, Short.MAX_VALUE)))
+        );
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel2.setText(" Welcome back");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setText("Manage your courses, students and quizzes");
+
+        jPanel1.setBackground(new java.awt.Color(102, 0, 102));
+
+        jPanel4.setBackground(new java.awt.Color(243, 234, 251));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(102, 0, 102));
+        jLabel5.setText("Recent Quizzes");
+
+        jTable1.setBackground(new java.awt.Color(102, 0, 102));
+        jTable1.setForeground(new java.awt.Color(255, 255, 255));
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Quiz Title", "Course", "Questions"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+        if (jTable1.getColumnModel().getColumnCount() > 0) {
+            jTable1.getColumnModel().getColumn(2).setResizable(false);
+        }
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(254, 254, 254)
+                .addComponent(jLabel5)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap(71, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 506, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(69, 69, 69))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jLabel5)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(8, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        pnlHeaderLayout.setVerticalGroup(
-            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlHeaderLayout.createSequentialGroup()
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(0, 186, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(57, 57, 57)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jLabel1))
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(lblSystem)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblWelcome)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblSubtitle)
-                .addGap(18, 18, 18))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel3)
+                        .addGap(54, 54, 54)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
 
-        getContentPane().add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1102, -1));
-
-        btnMyStudents.setBackground(new java.awt.Color(153, 0, 153));
-        btnMyStudents.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnMyStudents.setForeground(new java.awt.Color(255, 255, 255));
-        btnMyStudents.setText("<html><div style='text-align:center'><b style='font-size:18px'>My Students</b><br>Manage enrolled students</div></html>");
-        btnMyStudents.setBorderPainted(false);
-        btnMyStudents.setFocusPainted(false);
-        btnMyStudents.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnMyStudents.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        btnMyStudents.addActionListener(this::btnMyStudentsActionPerformed);
-        getContentPane().add(btnMyStudents, new org.netbeans.lib.awtextra.AbsoluteConstraints(73, 208, 408, 128));
-
-        btnManageCourses.setBackground(new java.awt.Color(153, 0, 153));
-        btnManageCourses.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnManageCourses.setForeground(new java.awt.Color(255, 255, 255));
-        btnManageCourses.setText("<html><div style='text-align:center'><b style='font-size:18px'>Manage Courses</b><br>Add and manage courses</div></html>");
-        btnManageCourses.setBorderPainted(false);
-        btnManageCourses.setFocusPainted(false);
-        btnManageCourses.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnManageCourses.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        btnManageCourses.addActionListener(this::btnManageCoursesActionPerformed);
-        getContentPane().add(btnManageCourses, new org.netbeans.lib.awtextra.AbsoluteConstraints(73, 468, 408, 134));
-
-        btnManageQuizzes.setBackground(new java.awt.Color(153, 0, 153));
-        btnManageQuizzes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnManageQuizzes.setForeground(new java.awt.Color(255, 255, 255));
-        btnManageQuizzes.setText("<html><div style='text-align:center'><b style='font-size:18px'>Manage Quizzes</b><br>Create and edit quizzes</div></html>");
-        btnManageQuizzes.setBorderPainted(false);
-        btnManageQuizzes.setFocusPainted(false);
-        btnManageQuizzes.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnManageQuizzes.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        btnManageQuizzes.addActionListener(this::btnManageQuizzesActionPerformed);
-        getContentPane().add(btnManageQuizzes, new org.netbeans.lib.awtextra.AbsoluteConstraints(595, 208, 431, 128));
-
-        btnViewResults1.setBackground(new java.awt.Color(153, 0, 153));
-        btnViewResults1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnViewResults1.setForeground(new java.awt.Color(255, 255, 255));
-        btnViewResults1.setText("<html><div style='text-align:center'><b style='font-size:18px'>View Results</b><br>Check student results</div></html>");
-        btnViewResults1.setBorderPainted(false);
-        btnViewResults1.setFocusPainted(false);
-        btnViewResults1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnViewResults1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        btnViewResults1.addActionListener(this::btnViewResults1ActionPerformed);
-        getContentPane().add(btnViewResults1, new org.netbeans.lib.awtextra.AbsoluteConstraints(595, 468, 431, 134));
-
-        btnLogout.setBackground(new java.awt.Color(153, 0, 153));
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setIcon(new javax.swing.ImageIcon("C:\\Users\\ECC\\Documents\\NetBeansProjects\\OnlineQuizSystem\\src\\main\\resources\\images\\log-out.png")); // NOI18N
-        btnLogout.setText("Logout");
-        btnLogout.addActionListener(this::btnLogoutActionPerformed);
-        getContentPane().add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 630, -1, -1));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnMyStudentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMyStudentsActionPerformed
-        
-    }//GEN-LAST:event_btnMyStudentsActionPerformed
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
 
-    private void btnManageCoursesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageCoursesActionPerformed
+
+    
+
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         ManageCourses manageCourses = new ManageCourses(teacherId);
     manageCourses.setLocationRelativeTo(null);
     manageCourses.setVisible(true);
     this.dispose();
-    }//GEN-LAST:event_btnManageCoursesActionPerformed
 
-    private void btnManageQuizzesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageQuizzesActionPerformed
-        javax.swing.JOptionPane.showMessageDialog(this, "Manage Quizzes is not connected yet.");
-    }//GEN-LAST:event_btnManageQuizzesActionPerformed
+    }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void btnViewResults1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewResults1ActionPerformed
-          ViewResultsForm2 resultsForm =
-            new ViewResultsForm2(teacherId);
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
-           resultsForm.setLocationRelativeTo(null);
-           resultsForm.setVisible(true);
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        ViewResultsForm2 resultsForm = new ViewResultsForm2(teacherId);
+    resultsForm.setLocationRelativeTo(null);
+    resultsForm.setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton5ActionPerformed
 
-             this.dispose();
-    }//GEN-LAST:event_btnViewResults1ActionPerformed
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        Home home = new Home();
+    home.setLocationRelativeTo(null);
+    home.setVisible(true);
 
-    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+    this.dispose();
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         int choice = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to logout?",
-            "Confirm Logout",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE
+        this,
+        "Are you sure you want to logout?",
+        "Confirm Logout",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE
     );
 
     if (choice == JOptionPane.YES_OPTION) {
-
         Home home = new Home();
         home.setLocationRelativeTo(null);
         home.setVisible(true);
-
         this.dispose();
     }
-    }//GEN-LAST:event_btnLogoutActionPerformed
+    }//GEN-LAST:event_jButton7ActionPerformed
 
-    private void openManageCourses() {
-        ManageCourses manageCourses = new ManageCourses(teacherId);
-        manageCourses.setLocationRelativeTo(null);
-        manageCourses.setVisible(true);
-    }
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
 
-    java.awt.EventQueue.invokeLater(() -> {
-        new TeacherDashboard(0).setVisible(true);
+        java.awt.EventQueue.invokeLater(() -> {
+        new TeacherLogin().setVisible(true);
     });
+    }
 
-}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnLogout;
-    private javax.swing.JButton btnManageCourses;
-    private javax.swing.JButton btnManageQuizzes;
-    private javax.swing.JButton btnMyStudents;
-    private javax.swing.JButton btnViewResults1;
-    private javax.swing.JLabel lblSubtitle;
-    private javax.swing.JLabel lblSystem;
-    private javax.swing.JLabel lblWelcome;
-    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
+
 }

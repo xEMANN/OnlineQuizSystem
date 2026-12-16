@@ -8,73 +8,108 @@ public class QuizTemplate implements Quiz {
 
     private String title;
     private String courseName;
+    private int courseId;
     private int duration;
-    private List<String> questions;
 
-    // Creates the original quiz.
-    public QuizTemplate(String title, String courseName,
-                        int duration, List<String> questions) {
+    private List<QuizQuestion> questions;
+
+    public QuizTemplate(
+            String title,
+            String courseName,
+            int courseId,
+            int duration,
+            List<QuizQuestion> questions) {
 
         this.title = title;
         this.courseName = courseName;
+        this.courseId = courseId;
         this.duration = duration;
 
-        // Creates an independent list of questions.
-        this.questions = new ArrayList<>(questions);
+        this.questions = new ArrayList<>();
+
+        for (QuizQuestion question : questions) {
+            this.questions.add(new QuizQuestion(question));
+        }
     }
 
-    // Copy Constructor:
-    // Copies the original quiz data into a new object.
+    // Copy Constructor
     private QuizTemplate(QuizTemplate original) {
 
         this.title = original.title;
         this.courseName = original.courseName;
+        this.courseId = original.courseId;
         this.duration = original.duration;
 
-        // Deep copy of the questions list.
-        this.questions = new ArrayList<>(original.questions);
+        this.questions = new ArrayList<>();
+
+        for (QuizQuestion question : original.questions) {
+            this.questions.add(new QuizQuestion(question));
+        }
     }
 
-    // Prototype Pattern:
-    // Returns a new copy of the existing quiz.
     @Override
-    public Quiz clone() {
+    public QuizTemplate clone() {
         return new QuizTemplate(this);
     }
 
-    // Displays quiz information.
     @Override
     public void displayQuiz() {
 
         System.out.println("Quiz Title: " + title);
         System.out.println("Course: " + courseName);
-        System.out.println("Duration: " + duration + " minutes");
+        System.out.println("Duration: " + duration);
 
-        System.out.println("Questions:");
-
-        for (String question : questions) {
-            System.out.println("- " + question);
+        for (QuizQuestion question : questions) {
+            System.out.println(question.getQuestionText());
         }
-    }
-
-    // Changes the title of the copied quiz.
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     public String getTitle() {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public String getCourseName() {
         return courseName;
+    }
+
+    public int getCourseId() {
+        return courseId;
     }
 
     public int getDuration() {
         return duration;
     }
 
-    public List<String> getQuestions() {
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+
+    public List<QuizQuestion> getQuestions() {
         return new ArrayList<>(questions);
+    }
+
+    public void setQuestions(List<QuizQuestion> questions) {
+
+        this.questions = new ArrayList<>();
+
+        for (QuizQuestion question : questions) {
+            this.questions.add(new QuizQuestion(question));
+        }
+    }
+
+    public void addQuestion(QuizQuestion question) {
+        questions.add(new QuizQuestion(question));
+    }
+
+    public void updateQuestion(int index, QuizQuestion question) {
+        questions.set(index, new QuizQuestion(question));
+    }
+
+    public void removeQuestion(int index) {
+        questions.remove(index);
     }
 }
