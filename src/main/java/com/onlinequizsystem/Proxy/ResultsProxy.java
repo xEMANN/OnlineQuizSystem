@@ -10,43 +10,55 @@ import java.util.List;
 
 public class ResultsProxy implements ResultsAccess {
 
-    private RealResultsAccess realAccess;
+    private final RealResultsAccess realAccess;
 
     public ResultsProxy() {
         realAccess = new RealResultsAccess();
     }
 
-    // Proxy checks whether the user is an authorized teacher.
     @Override
-    public List<StudentResult> getResults(int teacherId, String studentName)
-            throws SQLException {
+    public List<StudentResult> getResults(
+            int teacherId, int quizId, int studentId) throws SQLException {
 
         if (teacherId <= 0) {
             throw new SecurityException("Invalid teacher ID.");
         }
 
-        String sql =
-            "SELECT 1 FROM Users " +
-            "WHERE User_id = ? " +
-            "AND LOWER(TRIM(Role)) = 'teacher'";
+        if (quizId <= 0) {
+            throw new IllegalArgumentException("Invalid quiz ID.");
+        }
 
-        Connection con = DatabaseConnection.getInstance().getConnection();
+        if (studentId < 0) {
+            throw new IllegalArgumentException("Invalid student ID.");
+        }
+
+        String sql =
+            "SELECT 1 " +
+            "FROM Quizzes q " +
+            "JOIN Courses c ON q.Course_id = c.Course_id " +
+            "JOIN Users u ON u.User_id = c.Teacher_id " +
+            "WHERE q.Quiz_id = ? " +
+            "AND c.Teacher_id = ? " +
+            "AND LOWER(TRIM(u.Role)) = 'teacher'";
+
+        Connection con =
+            DatabaseConnection.getInstance().getConnection();
 
         try (PreparedStatement pst = con.prepareStatement(sql)) {
 
-            pst.setInt(1, teacherId);
+            pst.setInt(1, quizId);
+            pst.setInt(2, teacherId);
 
             try (ResultSet rs = pst.executeQuery()) {
 
                 if (!rs.next()) {
                     throw new SecurityException(
-                        "Access denied. Only teachers can view results."
+                        "You are not allowed to view this quiz results."
                     );
                 }
             }
         }
 
-        // Access is allowed. Delegate the request to the real object.
-        return realAccess.getResults(teacherId, studentName);
+        return realAccess.getResults(teacherId, quizId, studentId);
     }
 }

@@ -1,4 +1,3 @@
-
 package com.onlinequizsystem.Proxy;
 
 import com.onlinequizsystem.database.DatabaseConnection;
@@ -12,8 +11,8 @@ import java.util.List;
 public class RealResultsAccess implements ResultsAccess {
 
     @Override
-    public List<StudentResult> getResults(int teacherId, String studentName)
-            throws SQLException {
+    public List<StudentResult> getResults(
+            int teacherId, int quizId, int studentId) throws SQLException {
 
         List<StudentResult> results = new ArrayList<>();
 
@@ -21,10 +20,9 @@ public class RealResultsAccess implements ResultsAccess {
             "SELECT u.Name AS StudentName, " +
             "r.Score, " +
             "CASE " +
-            " WHEN COALESCE(SUM(qn.Marks), 0) > 0 " +
-            " THEN (r.Score * 100.0 / SUM(qn.Marks)) " +
-            " ELSE 0 " +
-            "END AS Percentage, " +
+            "WHEN COALESCE(SUM(qn.Marks), 0) > 0 " +
+            "THEN r.Score * 100.0 / SUM(qn.Marks) " +
+            "ELSE 0 END AS Percentage, " +
             "r.Submission_date AS ResultDate " +
             "FROM Results r " +
             "JOIN Users u ON r.Student_id = u.User_id " +
@@ -32,10 +30,10 @@ public class RealResultsAccess implements ResultsAccess {
             "JOIN Courses c ON q.Course_id = c.Course_id " +
             "LEFT JOIN Questions qn ON q.Quiz_id = qn.Quiz_id " +
             "WHERE c.Teacher_id = ? " +
+            "AND q.Quiz_id = ? " +
+            "AND (? = 0 OR r.Student_id = ?) " +
             "AND LOWER(TRIM(u.Role)) = 'student' " +
-            "AND LOWER(u.Name) LIKE LOWER(?) " +
-            "GROUP BY r.Result_id, u.Name, r.Score, " +
-            "r.Submission_date " +
+            "GROUP BY r.Result_id, u.Name, r.Score, r.Submission_date " +
             "ORDER BY r.Submission_date DESC";
 
         Connection con = DatabaseConnection.getInstance().getConnection();
@@ -43,9 +41,9 @@ public class RealResultsAccess implements ResultsAccess {
         try (PreparedStatement pst = con.prepareStatement(sql)) {
 
             pst.setInt(1, teacherId);
-
-            String search = (studentName == null) ? "" : studentName.trim();
-            pst.setString(2, "%" + search + "%");
+            pst.setInt(2, quizId);
+            pst.setInt(3, studentId);
+            pst.setInt(4, studentId);
 
             try (ResultSet rs = pst.executeQuery()) {
 

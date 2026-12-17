@@ -5,6 +5,7 @@ import java.util.List;
 
 public interface ResultsAccess {
 
-    List<StudentResult> getResults(int teacherId, String studentName)
-            throws SQLException;
+    List<StudentResult> getResults(
+            int teacherId, int quizId, int studentId
+    ) throws SQLException;
 }
