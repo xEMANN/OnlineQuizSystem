@@ -560,10 +560,17 @@ private void setupUi() {
 
             if (choice == javax.swing.JOptionPane.YES_OPTION) {
 
-                stopTimer();
-                session.clearSession();
-                dispose();
-            }
+    stopTimer();
+    session.clearSession();
+
+    StudentDashboardDesign dashboard =
+            new StudentDashboardDesign();
+
+    dashboard.setLocationRelativeTo(null);
+    dashboard.setVisible(true);
+
+    dispose();
+}
         }
     });
 }
@@ -836,7 +843,8 @@ private void submitQuiz(boolean timeExpired) {
 
             } else {
 
-                answered = answer.getSelectedOptionId() != null;
+                answered = answer.getSelectedOptionId() != null
+        && answer.getSelectedOptionId() > 0;
             }
         }
 

@@ -276,7 +276,7 @@
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jLabel8" min="-2" pref="18" max="-2" attributes="0"/>
+                              <Component id="Score" min="-2" pref="18" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="100" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -287,7 +287,7 @@
                               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                               <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
+                              <Component id="Score" min="-2" max="-2" attributes="0"/>
                               <EmptySpace pref="24" max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -302,7 +302,7 @@
                         <Property name="text" type="java.lang.String" value="Your Score"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel8">
+                    <Component class="javax.swing.JLabel" name="Score">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="0/0"/>
                       </Properties>
@@ -327,7 +327,7 @@
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="96" max="-2" attributes="0"/>
-                                      <Component id="jLabel6" min="-2" pref="18" max="-2" attributes="0"/>
+                                      <Component id="QuestionsNum" min="-2" pref="18" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace pref="74" max="32767" attributes="0"/>
@@ -340,7 +340,7 @@
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                               <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+                              <Component id="QuestionsNum" min="-2" max="-2" attributes="0"/>
                               <EmptySpace pref="25" max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -355,7 +355,7 @@
                         <Property name="text" type="java.lang.String" value="Total Questions"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel6">
+                    <Component class="javax.swing.JLabel" name="QuestionsNum">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="0"/>
                       </Properties>
@@ -380,7 +380,7 @@
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="97" max="-2" attributes="0"/>
-                                      <Component id="jLabel11" min="-2" pref="18" max="-2" attributes="0"/>
+                                      <Component id="WrongAnswers" min="-2" pref="18" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace pref="78" max="32767" attributes="0"/>
@@ -393,7 +393,7 @@
                               <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                               <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jLabel11" min="-2" max="-2" attributes="0"/>
+                              <Component id="WrongAnswers" min="-2" max="-2" attributes="0"/>
                               <EmptySpace pref="20" max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -408,7 +408,7 @@
                         <Property name="text" type="java.lang.String" value="Wrong Nswers"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel11">
+                    <Component class="javax.swing.JLabel" name="WrongAnswers">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="0"/>
                       </Properties>
@@ -433,7 +433,7 @@
                                       <EmptySpace min="-2" pref="69" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="1" attributes="0">
-                                      <Component id="jLabel12" min="-2" pref="18" max="-2" attributes="0"/>
+                                      <Component id="CorrectAnswers" min="-2" pref="18" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="101" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
@@ -446,7 +446,7 @@
                               <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                               <Component id="jLabel10" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
+                              <Component id="CorrectAnswers" min="-2" max="-2" attributes="0"/>
                               <EmptySpace pref="21" max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -461,7 +461,7 @@
                         <Property name="text" type="java.lang.String" value="Corresct Answers"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel12">
+                    <Component class="javax.swing.JLabel" name="CorrectAnswers">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="0"/>
                       </Properties>
