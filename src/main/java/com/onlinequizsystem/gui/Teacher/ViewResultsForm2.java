@@ -54,6 +54,15 @@ private void loadQuizzes() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null || con.isClosed()) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection is not available.",
+        "Database Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+    return;
+}
 
         try (PreparedStatement pst = con.prepareStatement(sql)) {
 
@@ -94,7 +103,14 @@ private void loadSelectedQuiz() {
         return;
     }
 
-    selectedQuizId = quizIds.get(selected);
+    Integer quizId = quizIds.get(selected);
+
+if (quizId == null) {
+    selectedQuizId = -1;
+    return;
+}
+
+selectedQuizId = quizId;
 
     String sql =
         "SELECT COUNT(*) FROM Questions WHERE Quiz_id = ?";
@@ -102,7 +118,17 @@ private void loadSelectedQuiz() {
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
 
-        try (PreparedStatement pst = con.prepareStatement(sql)) {
+if (con == null || con.isClosed()) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection is not available.",
+        "Database Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+    return;
+}
+
+try (PreparedStatement pst = con.prepareStatement(sql)) {
 
             pst.setInt(1, selectedQuizId);
 
@@ -495,12 +521,19 @@ private void loadResults(int studentId) {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        jTextField4.setText("");
-
+       jTextField4.setText("");
     loadQuizzes();
 
     if (jComboBox1.getItemCount() > 0) {
-        loadSelectedQuiz();
+        jComboBox1.setSelectedIndex(0);
+    } else {
+        selectedQuizId = -1;
+        jTextField3.setText("0");
+
+        DefaultTableModel model =
+                (DefaultTableModel) jTable1.getModel();
+
+        model.setRowCount(0);
     }
     }//GEN-LAST:event_jButton4ActionPerformed
 

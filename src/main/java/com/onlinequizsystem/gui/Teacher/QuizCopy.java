@@ -112,6 +112,16 @@ private void loadQuizzes() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null || con.isClosed()) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection is not available.",
+        "Database Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+    loading = false;
+    return;
+}
         PreparedStatement ps = con.prepareStatement(sql);
 
         ps.setInt(1, teacherId);
@@ -168,14 +178,20 @@ private void loadSelectedQuiz() {
         );
 
         String sql =
-                "SELECT Title, Duration, Course_id " +
-                "FROM Quizzes WHERE Quiz_id = ?";
+        "SELECT q.Title, q.Duration, q.Course_id " +
+        "FROM Quizzes q " +
+        "JOIN Courses c ON q.Course_id = c.Course_id " +
+        "WHERE q.Quiz_id = ? AND c.Teacher_id = ?";
 
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null || con.isClosed()) {
+    throw new SQLException("Database connection is not available.");
+}
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, originalQuizId);
+            ps.setInt(2, teacherId);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -266,7 +282,9 @@ private List<QuizQuestion> loadQuestions(int quizId)
         "FROM Questions WHERE Quiz_id = ?";
 
     Connection con = DatabaseConnection.getInstance().getConnection();
-
+    if (con == null || con.isClosed()) {
+    throw new SQLException("Database connection is not available.");
+}
     PreparedStatement ps = con.prepareStatement(sql);
     ps.setInt(1, quizId);
 
@@ -290,7 +308,8 @@ private List<QuizQuestion> loadQuestions(int quizId)
         if (type.equals("Multiple Choice")) {
 
             String optionSQL =
-                "SELECT Option_text FROM Options WHERE Question_id = ?";
+    "SELECT Option_text FROM Options " +
+    "WHERE Question_id = ? ORDER BY Option_id";
 
             PreparedStatement optionPS = con.prepareStatement(optionSQL);
             optionPS.setInt(1, questionId);
@@ -394,8 +413,8 @@ private void showQuestionAt(int index) {
 
     optionA.setText(q.getOptionA());
     optionB.setText(q.getOptionB());
-    optionD.setText(q.getOptionC());
-    optionC.setText(q.getOptionD());
+    optionC.setText(q.getOptionC());
+    optionD.setText(q.getOptionD());;
 
     jComboBox2.setSelectedItem(q.getCorrectAnswer());
 
@@ -493,8 +512,8 @@ private QuizQuestion getQuestionFromForm() {
 
     String a = optionA.getText().trim();
     String b = optionB.getText().trim();
-    String c = optionD.getText().trim();
-    String d = optionC.getText().trim();
+    String c = optionC.getText().trim();
+    String d = optionD.getText().trim(); 
 
     String correct = jComboBox2.getSelectedItem() == null
             ? "" : jComboBox2.getSelectedItem().toString();
@@ -529,6 +548,12 @@ private QuizQuestion getQuestionFromForm() {
     Question q = QuestionFactory.createQuestion(
             type, text, options, correct, answer
     );
+    
+    if (q == null) {
+    throw new IllegalArgumentException(
+        "Failed to create question. Invalid question type."
+    );
+}
 
     return new QuizQuestion(
             q.getQuestionText(),
@@ -1022,7 +1047,7 @@ private void clearFields() {
     int duration;
 
     try {
-        duration = Integer.parseInt(txtDuration.getText());
+        duration = Integer.parseInt(txtDuration.getText().trim());
     } catch (Exception e) {
         JOptionPane.showMessageDialog(this, "Invalid duration");
         return;
@@ -1034,11 +1059,16 @@ private void clearFields() {
     }
 
     Connection con = null;
+    boolean oldAutoCommit = true;
 
     try {
         con = DatabaseConnection.getInstance().getConnection();
-
-        con.setAutoCommit(false);
+        if (con == null || con.isClosed()) {
+    throw new SQLException("Database connection is not available.");
+}
+        
+        oldAutoCommit = con.getAutoCommit();
+           con.setAutoCommit(false);
 
         String sql =
             "INSERT INTO Quizzes (Title, Duration, Course_id, Status) " +
@@ -1163,7 +1193,9 @@ private void clearFields() {
 
     } finally {
         try {
-            if (con != null) con.setAutoCommit(true);
+            if (con != null) {
+    con.setAutoCommit(oldAutoCommit);
+}
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -1330,6 +1362,10 @@ private void clearFields() {
     try {
 
         con = DatabaseConnection.getInstance().getConnection();
+        
+        if (con == null || con.isClosed()) {
+    throw new SQLException("Database connection is not available.");
+}
 
         oldAutoCommit = con.getAutoCommit();
         con.setAutoCommit(false);
