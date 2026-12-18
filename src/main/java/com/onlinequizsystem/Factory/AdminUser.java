@@ -67,4 +67,14 @@ public class AdminUser implements User {
     public boolean canViewOwnResults() {
         return false;
     }
+    
+    @Override
+    public boolean canEditCourse() {
+      return true;
+  }
+
+    @Override
+    public boolean canDeleteCourse() {
+      return true;
+   }
 }

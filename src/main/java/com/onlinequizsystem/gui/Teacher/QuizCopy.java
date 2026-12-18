@@ -10,7 +10,7 @@ import com.onlinequizsystem.Factory.Question;
 import com.onlinequizsystem.Factory.QuestionFactory;
 import com.onlinequizsystem.Prototype.QuizQuestion;
 import com.onlinequizsystem.Prototype.QuizTemplate;
-import com.onlinequizsystem.Prototype.QuizManager;
+
 
 public class QuizCopy extends javax.swing.JFrame {
     
@@ -217,9 +217,8 @@ private void loadSelectedQuiz() {
                 );
 
                 // Clone prototype to create independent copy
-                QuizManager manager = new QuizManager(originalQuiz);
-
-                copiedQuiz = manager.createQuiz();
+                // Create an independent copy using Prototype Pattern
+                copiedQuiz = originalQuiz.clone();
 
                 if (copiedQuiz == null) {
                     throw new SQLException("Could not create quiz copy.");

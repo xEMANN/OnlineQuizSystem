@@ -67,4 +67,14 @@ public class TeacherUser implements User {
     public boolean canViewOwnResults() {
         return false;
     }
+    
+    @Override
+public boolean canEditCourse() {
+    return false;
+}
+
+@Override
+public boolean canDeleteCourse() {
+    return false;
+}
 }

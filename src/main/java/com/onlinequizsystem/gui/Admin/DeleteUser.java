@@ -13,8 +13,8 @@ public class DeleteUser extends javax.swing.JPanel {
 private final User adminUser = UserFactory.createUser("Admin");
     public DeleteUser() {
     initComponents();
-
     setTableModel();
+    loadUsers();
 }
     
     private void setTableModel() {
@@ -301,6 +301,8 @@ if (!adminUser.canDeleteUser()) {
     int userId = Integer.parseInt(
             jTable1.getValueAt(selectedRow, 0).toString()
     );
+    
+    
 
     int confirm = JOptionPane.showConfirmDialog(
             this,
@@ -317,6 +319,10 @@ if (!adminUser.canDeleteUser()) {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null) {
+    JOptionPane.showMessageDialog(this, "Database connection failed!");
+    return;
+}
 
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
 

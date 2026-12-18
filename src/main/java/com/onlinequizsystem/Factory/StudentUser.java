@@ -67,4 +67,14 @@ public class StudentUser implements User {
     public boolean canViewOwnResults() {
         return true;
     }
+    
+    @Override
+public boolean canEditCourse() {
+    return false;
+}
+
+@Override
+public boolean canDeleteCourse() {
+    return false;
+}
 }

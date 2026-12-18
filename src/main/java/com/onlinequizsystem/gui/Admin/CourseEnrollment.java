@@ -9,6 +9,8 @@ import java.util.Map;
 import javax.swing.JOptionPane;
 import com.onlinequizsystem.Factory.User;
 import com.onlinequizsystem.Factory.UserFactory;
+import com.onlinequizsystem.database.DatabaseConnection;
+
 public class CourseEnrollment extends javax.swing.JFrame {
     private final User adminUser = UserFactory.createUser("Admin");
    private Map<String, Integer> studentIds = new HashMap<>();
@@ -36,8 +38,7 @@ public CourseEnrollment(ManageCourses manageCourses) {
 // ==================== Database Connection ====================
 
 private Connection getConnection() {
-    return com.onlinequizsystem.database.DatabaseConnection
-            .getInstance().getConnection();
+    return DatabaseConnection.getInstance().getConnection();
 }
 
 // ==================== Load Students ====================
@@ -483,7 +484,11 @@ private void enrollStudent() {
     }//GEN-LAST:event_btnEnrollActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-         new AdminDashboard().setVisible(true);
+         if (manageCourses != null) {
+        manageCourses.setVisible(true);
+    } else {
+        new AdminDashboard().setVisible(true);
+    }
 
     this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed

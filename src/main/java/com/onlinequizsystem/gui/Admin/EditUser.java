@@ -329,7 +329,8 @@ private final User adminUser = UserFactory.createUser("Admin");
 
         // Check duplicate email excluding current user
         String checkSql = "SELECT User_id FROM Users "
-                        + "WHERE Email = ? AND User_id != ?";
+                + "WHERE LOWER(TRIM(Email)) = LOWER(?) "
+                + "AND User_id != ?";
 
         try (PreparedStatement checkStmt = con.prepareStatement(checkSql)) {
 
@@ -370,7 +371,13 @@ private final User adminUser = UserFactory.createUser("Admin");
                 stmt.setInt(5, userId);
             }
 
-            stmt.executeUpdate();
+            int rowsUpdated = stmt.executeUpdate();
+
+if (rowsUpdated == 0) {
+    JOptionPane.showMessageDialog(this,
+            "No user was updated. Please try again.");
+    return;
+}
         }
 
         JOptionPane.showMessageDialog(this,

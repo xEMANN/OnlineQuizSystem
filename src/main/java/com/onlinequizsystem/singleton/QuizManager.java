@@ -1,64 +1,181 @@
+
 package com.onlinequizsystem.singleton;
 
-import com.onlinequizsystem.Prototype.Quiz;
-import com.onlinequizsystem.Prototype.QuizTemplate;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class QuizManager {
 
+    // The only instance of QuizManager
     private static final QuizManager instance = new QuizManager();
 
-    private QuizTemplate currentQuiz;
+    // Current quiz information
+    private int currentQuizId;
+    private String currentQuizTitle;
     private int currentQuestionIndex;
+    private int totalQuestions;
 
+    private boolean quizActive;
+
+    // Private constructor prevents creating other instances
     private QuizManager() {
+        resetData();
     }
 
+    // Get the single instance
     public static QuizManager getInstance() {
         return instance;
     }
 
-    // Create a new quiz by cloning a prototype
-    public QuizTemplate createQuiz(Quiz prototype) {
-        currentQuiz = (QuizTemplate) prototype.clone();
+    // Register a quiz after the teacher successfully creates and saves it
+    public void registerCreatedQuiz(int quizId, String title) {
+
+        if (quizId <= 0) {
+            throw new IllegalArgumentException("Invalid quiz ID.");
+        }
+
+        currentQuizId = quizId;
+        currentQuizTitle = title;
         currentQuestionIndex = 0;
-        return currentQuiz;
+        totalQuestions = 0;
+        quizActive = false;
     }
 
-    // Start a quiz
-    public void startQuiz(QuizTemplate quiz) {
-        currentQuiz = quiz;
-        currentQuestionIndex = 0;
+    // Start a quiz for a student
+    public void startQuiz(Connection con, int studentId, int quizId)
+            throws SQLException {
+
+        if (con == null || con.isClosed()) {
+            throw new SQLException("Database connection is unavailable.");
+        }
+
+        if (studentId <= 0 || quizId <= 0) {
+            throw new SQLException("Invalid student or quiz ID.");
+        }
+
+        // Load and initialize the student's quiz session
+        QuizSessionManager session = QuizSessionManager.getInstance();
+
+        session.startSession(con, studentId, quizId);
+
+        currentQuizId = quizId;
+        currentQuizTitle = session.getQuizTitle();
+        currentQuestionIndex = session.getCurrentIndex();
+        totalQuestions = session.getTotalQuestions();
+
+        quizActive = true;
     }
 
     // Move to the next question
-    public void nextQuestion() {
+    public boolean nextQuestion() {
 
-    if (currentQuiz != null
-            && currentQuestionIndex
-            < currentQuiz.getQuestions().size() - 1) {
+        if (!quizActive) {
+            return false;
+        }
 
-        currentQuestionIndex++;
+        QuizSessionManager session = QuizSessionManager.getInstance();
+
+        boolean moved = session.nextQuestion();
+
+        if (moved) {
+            currentQuestionIndex = session.getCurrentIndex();
+        }
+
+        return moved;
     }
-}
 
-    // Get current question number
+    // Move to the previous question
+    public boolean previousQuestion() {
+
+        if (!quizActive) {
+            return false;
+        }
+
+        QuizSessionManager session = QuizSessionManager.getInstance();
+
+        boolean moved = session.previousQuestion();
+
+        if (moved) {
+            currentQuestionIndex = session.getCurrentIndex();
+        }
+
+        return moved;
+    }
+
+    // Get current quiz ID
+    public int getCurrentQuizId() {
+        return currentQuizId;
+    }
+
+    // Get current quiz title
+    public String getCurrentQuizTitle() {
+        return currentQuizTitle;
+    }
+
+    // Get current question index
     public int getCurrentQuestionIndex() {
+        if (quizActive) {
+            currentQuestionIndex =
+                    QuizSessionManager.getInstance().getCurrentIndex();
+        }
+
         return currentQuestionIndex;
     }
 
-    // Get quiz progress percentage
+    // Get total number of questions
+    public int getTotalQuestions() {
+        return totalQuestions;
+    }
+
+    // Calculate quiz progress percentage
     public double getProgress() {
 
-    if (currentQuiz == null
-            || currentQuiz.getQuestions().isEmpty()) {
+    if (!quizActive || totalQuestions <= 0) {
         return 0;
     }
 
+    currentQuestionIndex =
+            QuizSessionManager.getInstance().getCurrentIndex();
+
     return ((currentQuestionIndex + 1) * 100.0)
-            / currentQuiz.getQuestions().size();
+            / totalQuestions;
 }
 
-    public QuizTemplate getCurrentQuiz() {
-        return currentQuiz;
+    // Check whether a quiz is currently active
+    public boolean isQuizActive() {
+        return quizActive;
     }
+
+    // Finish the current quiz
+    public void finishQuiz() {
+
+        if (quizActive) {
+            QuizSessionManager.getInstance().clearSession();
+        }
+
+        resetData();
+    }
+
+    // Reset quiz information
+    public void resetProgress() {
+
+        if (!quizActive) {
+            currentQuestionIndex = 0;
+            return;
+        }
+
+        QuizSessionManager session = QuizSessionManager.getInstance();
+
+        session.resetProgress();
+        currentQuestionIndex = session.getCurrentIndex();
+    }
+
+    private void resetData() {
+        currentQuizId = 0;
+        currentQuizTitle = null;
+        currentQuestionIndex = 0;
+        totalQuestions = 0;
+        quizActive = false;
+    }
+    
 }

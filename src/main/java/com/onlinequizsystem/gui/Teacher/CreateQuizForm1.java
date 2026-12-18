@@ -1,6 +1,7 @@
 package com.onlinequizsystem.gui.Teacher;
 import com.onlinequizsystem.Factory.Question;
 import com.onlinequizsystem.Factory.QuestionFactory;
+import javax.swing.JOptionPane;
 public class CreateQuizForm1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateQuizForm1.class.getName());
@@ -43,6 +44,14 @@ public CreateQuizForm1(int teacherId) {
         java.sql.Connection con =
             com.onlinequizsystem.database.DatabaseConnection
                 .getInstance().getConnection();
+        
+        if (con == null) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection failed."
+    );
+    return;
+}
 
         java.sql.PreparedStatement pst = con.prepareStatement(sql);
 
@@ -957,6 +966,14 @@ public CreateQuizForm1(int teacherId) {
             correctAnswer,
             modelAnswer
     );
+    
+    if (newQuestion == null) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Failed to create question. Please check the question type."
+    );
+    return;
+}
 
     // Store the complete question in the List
     quizQuestions.add(0, newQuestion);

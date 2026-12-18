@@ -12,15 +12,7 @@ public class AdminLogin extends javax.swing.JFrame {
 
     public AdminLogin() {
     initComponents();
-
     setLocationRelativeTo(null);
-
-    jButton2.addActionListener(e -> {
-        Home home = new Home();
-        home.setLocationRelativeTo(null);
-        home.setVisible(true);
-        this.dispose();
-    });
 }
     
     
@@ -281,8 +273,8 @@ private void loginAdmin() {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         Home home = new Home();
+    home.setLocationRelativeTo(null);
     home.setVisible(true);
-
     this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 

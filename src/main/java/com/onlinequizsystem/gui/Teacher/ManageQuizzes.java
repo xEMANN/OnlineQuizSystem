@@ -26,6 +26,13 @@ public ManageQuizzes(int teacherId) {
 
     setupCoursesTable();
     loadTeacherQuizzes();
+    
+    addWindowFocusListener(new java.awt.event.WindowAdapter() {
+    @Override
+    public void windowGainedFocus(java.awt.event.WindowEvent e) {
+        refreshQuizzes();
+    }
+});
 }
 
 private void setupCoursesTable() {
@@ -63,6 +70,15 @@ private void loadTeacherQuizzes() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null || con.isClosed()) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection is not available.",
+        "Database Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+    return;
+}
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 

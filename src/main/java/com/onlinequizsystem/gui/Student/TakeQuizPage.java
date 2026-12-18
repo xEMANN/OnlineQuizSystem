@@ -2,6 +2,7 @@ package com.onlinequizsystem.gui.Student;
 import com.onlinequizsystem.singleton.ScoreManager;
 import com.onlinequizsystem.gui.Student.StudentDashboardDesign;
 import javax.swing.JOptionPane;
+import com.onlinequizsystem.singleton.QuizManager;
 import com.onlinequizsystem.singleton.QuizSessionManager;
 import com.onlinequizsystem.singleton.QuizSessionManager.QuizQuestion;
 import com.onlinequizsystem.singleton.QuizSessionManager.QuizOption;
@@ -9,7 +10,7 @@ import com.onlinequizsystem.singleton.QuizSessionManager.StudentAnswer;
 
 public class TakeQuizPage extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TakeQuizPage.class.getName());
+private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TakeQuizPage.class.getName());
 
    
 public TakeQuizPage(int studentId, int quizId) {
@@ -27,10 +28,10 @@ public TakeQuizPage(int studentId, int quizId) {
 
         if (!session.isSessionActive()) {
 
-            session.startSession(
-                    connection(),
-                    studentId,
-                    quizId
+            quizManager.startQuiz(
+               connection(),
+                studentId,
+                 quizId
             );
 
         } else if (session.getStudentId() != studentId
@@ -49,7 +50,7 @@ public TakeQuizPage(int studentId, int quizId) {
 
     showError("Could not start quiz: " + e.getMessage());
 
-    session.clearSession();
+    quizManager.finishQuiz();
 
     StudentDashboardDesign dashboard =
             new StudentDashboardDesign();
@@ -480,6 +481,9 @@ private boolean submitted = false;
 private final QuizSessionManager session =
         QuizSessionManager.getInstance();
 
+private final QuizManager quizManager =
+        QuizManager.getInstance();
+
 private javax.swing.JRadioButton[] choices;
 private javax.swing.JLabel[] optionLabels;
 private javax.swing.JPanel[] optionPanels;
@@ -569,10 +573,10 @@ private void setupUi() {
                     javax.swing.JOptionPane.YES_NO_OPTION
             );
 
-            if (choice == javax.swing.JOptionPane.YES_OPTION) {
+           if (choice == javax.swing.JOptionPane.YES_OPTION) {
 
     stopTimer();
-    session.clearSession();
+    quizManager.finishQuiz();
 
     StudentDashboardDesign dashboard =
             new StudentDashboardDesign();
@@ -802,8 +806,8 @@ private void nextQuestion() {
 
     saveCurrentAnswer();
 
-    if (session.nextQuestion()) {
-        showQuestion(session.getCurrentIndex());
+    if (quizManager.nextQuestion()) {
+        showQuestion(quizManager.getCurrentQuestionIndex());
     }
 }
 
@@ -818,8 +822,8 @@ private void previousQuestion() {
 
     saveCurrentAnswer();
 
-    if (session.previousQuestion()) {
-        showQuestion(session.getCurrentIndex());
+    if (quizManager.previousQuestion()) {
+        showQuestion(quizManager.getCurrentQuestionIndex());
     }
 }
 
@@ -894,29 +898,32 @@ private void submitQuiz(boolean timeExpired) {
 
     if (resultId <= 0) {
 
-        showError("Could not save your quiz. Please try again.");
+    showError(
+            "Could not save your quiz. Please try again. "
+            + "Your answers are still saved temporarily."
+    );
 
-        if (!timeExpired && session.getSecondsLeft() > 0) {
-            startTimer();
-        }
-
-        return;
+    if (!timeExpired && session.getSecondsLeft() > 0) {
+        startTimer();
     }
+
+    return;
+}
 
     submitted = true;
 
-    session.clearSession();
+quizManager.finishQuiz();
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            timeExpired
-                    ? "Time is over. Your quiz has been submitted."
-                    : "Your quiz has been submitted successfully."
-    );
+javax.swing.JOptionPane.showMessageDialog(
+        this,
+        timeExpired
+                ? "Time is over. Your quiz has been submitted."
+                : "Your quiz has been submitted successfully."
+);
 
-    new QuizResult(studentId, resultId).setVisible(true);
+new QuizResult(studentId, resultId).setVisible(true);
 
-    dispose();
+dispose();
 }
 
 

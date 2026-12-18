@@ -72,6 +72,15 @@ private void loadTeacherCourses() {
     try {
         Connection con =
             DatabaseConnection.getInstance().getConnection();
+        if (con == null) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Database connection failed.",
+        "Database Error",
+        JOptionPane.ERROR_MESSAGE
+    );
+    return;
+}
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 

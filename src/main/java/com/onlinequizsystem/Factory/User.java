@@ -28,4 +28,8 @@ public interface User {
     boolean canTakeQuiz();
 
     boolean canViewOwnResults();
+    
+    boolean canEditCourse();
+
+    boolean canDeleteCourse();
 }

@@ -549,4 +549,8 @@ currentIndex = 0;
             this.answerText = answerText;
         }
     }
+    
+    public void resetProgress() {
+    currentIndex = 0;
+}
 }

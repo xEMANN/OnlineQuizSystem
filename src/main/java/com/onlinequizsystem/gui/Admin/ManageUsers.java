@@ -18,12 +18,17 @@ private DefaultTableModel tableModel;
 
 public ManageUsers() {
     initComponents();
-
     setTitle("Manage Users");
     setLocationRelativeTo(null);
-
     setupUsersTable();
     loadUsers();
+
+    addWindowFocusListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowGainedFocus(java.awt.event.WindowEvent e) {
+            loadUsers();
+        }
+    });
 }
 
 private void setupUsersTable() {

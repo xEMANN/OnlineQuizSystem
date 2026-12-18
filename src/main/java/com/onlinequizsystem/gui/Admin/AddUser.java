@@ -188,7 +188,8 @@ private final User adminUser = UserFactory.createUser("Admin");
         }
 
         // Check if email already exists
-        String checkSql = "SELECT User_id FROM Users WHERE Email = ?";
+        String checkSql =
+        "SELECT User_id FROM Users WHERE LOWER(TRIM(Email)) = LOWER(?)";
 
         try (PreparedStatement checkStmt = con.prepareStatement(checkSql)) {
 

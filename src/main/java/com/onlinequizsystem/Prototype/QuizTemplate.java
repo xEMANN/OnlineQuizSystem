@@ -88,9 +88,18 @@ public class QuizTemplate implements Quiz {
         this.duration = duration;
     }
 
-    public List<QuizQuestion> getQuestions() {
-        return new ArrayList<>(questions);
+    
+public List<QuizQuestion> getQuestions() {
+
+    List<QuizQuestion> copiedQuestions = new ArrayList<>();
+
+    for (QuizQuestion question : questions) {
+        copiedQuestions.add(new QuizQuestion(question));
     }
+
+    return copiedQuestions;
+}
+
 
     public void setQuestions(List<QuizQuestion> questions) {
 

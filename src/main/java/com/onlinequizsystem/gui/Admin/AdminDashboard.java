@@ -20,6 +20,13 @@ public class AdminDashboard extends javax.swing.JFrame {
     setLocationRelativeTo(null);
 
     loadStatistics();
+
+    addWindowFocusListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowGainedFocus(java.awt.event.WindowEvent e) {
+            loadStatistics();
+        }
+    });
 }
 
 private void loadStatistics() {
@@ -593,8 +600,8 @@ private void loadStatistics() {
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
        EditorDeleteCourse page = new EditorDeleteCourse(this);
-       page.setVisible(true);
-       this.setVisible(false);
+    page.setVisible(true);
+    this.setVisible(false);
     }//GEN-LAST:event_jButton9ActionPerformed
 
     public static void main(String args[]) {

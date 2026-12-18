@@ -66,6 +66,10 @@ private void loadTeachers() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null) {
+    JOptionPane.showMessageDialog(this, "Database connection failed.");
+    return;
+}
 
         try (PreparedStatement stmt = con.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -106,6 +110,10 @@ private void loadCourses() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null) {
+    JOptionPane.showMessageDialog(this, "Database connection failed.");
+    return;
+}
 
         try (PreparedStatement stmt = con.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -157,6 +165,10 @@ private void loadSelectedCourse() {
 
     try {
         Connection con = DatabaseConnection.getInstance().getConnection();
+        if (con == null) {
+    JOptionPane.showMessageDialog(this, "Database connection failed.");
+    return;
+}
 
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
 
@@ -486,10 +498,10 @@ private void clearCourseFields() {
     }//GEN-LAST:event_cmbTeacherActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
- if (!adminUser.canAddCourse()) {
-        JOptionPane.showMessageDialog(this, "Access Denied!");
-        return;
-    }
+ if (!adminUser.canDeleteCourse()) {
+    JOptionPane.showMessageDialog(this, "Access Denied!");
+    return;
+}
 
     // Check selected course
     if (selectedCourseId == -1) {
@@ -681,10 +693,10 @@ private void clearCourseFields() {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-         if (!adminUser.canAddCourse()) {
-        JOptionPane.showMessageDialog(this, "Access Denied!");
-        return;
-    }
+         if (!adminUser.canEditCourse()) {
+    JOptionPane.showMessageDialog(this, "Access Denied!");
+    return;
+}
 
     if (selectedCourseId == -1) {
         JOptionPane.showMessageDialog(this, "Please select a course first.");
