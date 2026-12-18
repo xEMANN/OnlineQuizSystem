@@ -15,8 +15,6 @@ public class AdminLogin extends javax.swing.JFrame {
 
     setLocationRelativeTo(null);
 
-    jButton1.addActionListener(e -> loginAdmin());
-
     jButton2.addActionListener(e -> {
         Home home = new Home();
         home.setLocationRelativeTo(null);

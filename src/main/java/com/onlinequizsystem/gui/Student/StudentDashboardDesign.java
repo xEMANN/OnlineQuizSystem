@@ -22,6 +22,37 @@ public StudentDashboardDesign() {
     loadQuizzes();
 }
 
+private boolean hasStudentTakenQuiz(int studentId, int quizId) {
+
+    String sql =
+            "SELECT 1 FROM Results "
+            + "WHERE Student_id = ? AND Quiz_id = ? "
+            + "LIMIT 1";
+
+    try (java.sql.PreparedStatement st =
+            connection().prepareStatement(sql)) {
+
+        st.setInt(1, studentId);
+        st.setInt(2, quizId);
+
+        try (java.sql.ResultSet rs = st.executeQuery()) {
+            return rs.next();
+        }
+
+    } catch (java.sql.SQLException e) {
+        e.printStackTrace();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Could not check previous quiz attempts.\n"
+                + e.getMessage()
+        );
+
+        return true; // Do not open the quiz if checking fails
+    }
+}
+
+
 
 
     @SuppressWarnings("unchecked")
@@ -117,7 +148,8 @@ public StudentDashboardDesign() {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Showcard Gothic", 1, 36)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText(" Welcome back");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
@@ -136,9 +168,11 @@ public StudentDashboardDesign() {
                         .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 715, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(418, 418, 418)))))
                 .addGap(0, 151, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -185,9 +219,7 @@ public StudentDashboardDesign() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-
-
-    int selectedRow = jTable1.getSelectedRow();
+int selectedRow = jTable1.getSelectedRow();
 
     if (selectedRow == -1) {
         javax.swing.JOptionPane.showMessageDialog(
@@ -209,7 +241,19 @@ public StudentDashboardDesign() {
 
     int selectedQuizId = quizIds.get(modelRow);
 
-    new TakeQuizPage(studentId, selectedQuizId).setVisible(true);
+    // Check if the student has already taken this quiz
+    if (hasStudentTakenQuiz(studentId, selectedQuizId)) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "You have already taken this quiz. You cannot take it again."
+        );
+        return; // Stay on the dashboard
+    }
+
+    // Open quiz only if the student has not taken it
+    TakeQuizPage quizPage = new TakeQuizPage(studentId, selectedQuizId);
+    quizPage.setLocationRelativeTo(null);
+    quizPage.setVisible(true);
 
     this.dispose();
 
@@ -262,14 +306,15 @@ public StudentDashboardDesign() {
         }
     };
 
+    // Get the results that belong to the logged-in student
     String sql =
-            "SELECT r.Result_id, q.Title, c.Course_name, "
-            + "r.Score, r.Submission_date "
-            + "FROM Results r "
-            + "JOIN Quizzes q ON q.Quiz_id = r.Quiz_id "
-            + "JOIN Courses c ON c.Course_id = q.Course_id "
-            + "WHERE r.Student_id = ? "
-            + "ORDER BY r.Submission_date DESC";
+    "SELECT r.Result_id, q.Title, c.Course_name, " +
+    "r.Score, r.Submission_date " +
+    "FROM Results r " +
+    "JOIN Quizzes q ON q.Quiz_id = r.Quiz_id " +
+    "JOIN Courses c ON c.Course_id = q.Course_id " +
+    "WHERE r.Student_id = ? " +
+    "ORDER BY r.Submission_date DESC";
 
     try (java.sql.PreparedStatement st =
             connection().prepareStatement(sql)) {
@@ -279,14 +324,14 @@ public StudentDashboardDesign() {
         try (java.sql.ResultSet rs = st.executeQuery()) {
 
             while (rs.next()) {
-                model.addRow(new Object[]{
-                    rs.getInt("Result_id"),
-                    rs.getString("Title"),
-                    rs.getString("Course_name"),
-                    rs.getDouble("Score"),
-                    rs.getString("Submission_date")
-                });
-            }
+    model.addRow(new Object[]{
+        rs.getInt("Result_id"),
+        rs.getString("Title"),
+        rs.getString("Course_name"),
+        rs.getDouble("Score"),
+        rs.getString("Submission_date")
+    });
+}
         }
 
     } catch (java.sql.SQLException e) {
@@ -358,7 +403,11 @@ public StudentDashboardDesign() {
 
         dialog.dispose();
 
-        new QuizResult(studentId, selectedResultId).setVisible(true);
+        QuizResult resultPage =
+                new QuizResult(studentId, selectedResultId);
+
+        resultPage.setLocationRelativeTo(null);
+        resultPage.setVisible(true);
     });
 
     closeButton.addActionListener(e -> dialog.dispose());

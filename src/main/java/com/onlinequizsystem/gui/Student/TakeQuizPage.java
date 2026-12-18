@@ -18,6 +18,8 @@ public TakeQuizPage(int studentId, int quizId) {
 
     this.studentId = studentId;
     this.quizId = quizId;
+    
+   
 
     setupUi();
 
@@ -43,14 +45,23 @@ public TakeQuizPage(int studentId, int quizId) {
 
     } catch (java.sql.SQLException e) {
 
-        e.printStackTrace();
+    e.printStackTrace();
 
-        showError("Could not start quiz: " + e.getMessage());
+    showError("Could not start quiz: " + e.getMessage());
 
-        session.clearSession();
-        dispose();
-    }
+    session.clearSession();
+
+    StudentDashboardDesign dashboard =
+            new StudentDashboardDesign();
+
+    dashboard.setLocationRelativeTo(null);
+    dashboard.setVisible(true);
+
+    dispose();
 }
+}
+
+
 
    
    
@@ -1160,4 +1171,5 @@ private void showError(String message) {
             javax.swing.JOptionPane.ERROR_MESSAGE
     );
 }
+
 }

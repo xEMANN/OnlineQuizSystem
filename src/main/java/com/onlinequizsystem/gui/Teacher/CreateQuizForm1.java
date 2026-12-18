@@ -5,20 +5,31 @@ public class CreateQuizForm1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateQuizForm1.class.getName());
     private int teacherId;
+    private final java.util.List<Question> quizQuestions =
+        new java.util.ArrayList<>();
 
 
 public CreateQuizForm1(int teacherId) {
     initComponents();
+
     this.teacherId = teacherId;
+
+    // Remove the empty default rows from the table
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    model.setRowCount(0);
 
     loadCourses();
     updateQuestionType();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
     jComboBox1ActionPerformed(null);
     setLocationRelativeTo(null);
 }
-    
+
+  
     private void loadCourses() {
 
     cmbCourse.removeAllItems();
@@ -508,22 +519,47 @@ public CreateQuizForm1(int teacherId) {
     }//GEN-LAST:event_jComboBox2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        jTextArea1.setText("");
+        jTextField2.setText("");
+    txtDuration.setText("");
 
-        jTextField3.setText("");
-        jTextField6.setText("");
-        jTextField4.setText("");
-        jTextField5.setText("");
+    jTextArea1.setText("");
 
-        jComboBox1.setSelectedIndex(0);
+    jTextField3.setText("");
+    jTextField6.setText("");
+    jTextField4.setText("");
+    jTextField5.setText("");
+
+    txtModelAnswer.setText("");
+
+    if (cmbCourse.getItemCount() > 0) {
+        cmbCourse.setSelectedIndex(-1);
+    }
+
+    jComboBox1.setSelectedIndex(0);
+
+    if (jComboBox2.getItemCount() > 0) {
         jComboBox2.setSelectedIndex(0);
+    }
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-            "All fields cleared successfully!");
+    // Clear displayed questions
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    model.setRowCount(0);
+
+    // Clear stored questions
+    quizQuestions.clear();
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "All fields cleared successfully!"
+    );
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-      String quizTitle = jTextField2.getText().trim();
+      
+
+    String quizTitle = jTextField2.getText().trim();
     String durationText = txtDuration.getText().trim();
 
     Object selectedCourse = cmbCourse.getSelectedItem();
@@ -547,14 +583,16 @@ public CreateQuizForm1(int teacherId) {
         return;
     }
 
-    // Get Course ID from ComboBox
+    // Get Course ID
     int courseId;
 
     try {
         String courseItem = selectedCourse.toString();
+
         courseId = Integer.parseInt(
             courseItem.substring(0, courseItem.indexOf(" - "))
         );
+
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(
             this, "Invalid course selection."
@@ -580,7 +618,7 @@ public CreateQuizForm1(int teacherId) {
     }
 
     // Validate Questions
-    if (model.getRowCount() == 0) {
+    if (quizQuestions.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(
             this, "Please add at least one question."
         );
@@ -590,11 +628,14 @@ public CreateQuizForm1(int teacherId) {
     java.sql.Connection con = null;
 
     try {
+
         con = com.onlinequizsystem.database.DatabaseConnection
                 .getInstance().getConnection();
 
         if (con == null) {
-            throw new java.sql.SQLException("Database connection is unavailable.");
+            throw new java.sql.SQLException(
+                "Database connection is unavailable."
+            );
         }
 
         // Start transaction
@@ -605,16 +646,16 @@ public CreateQuizForm1(int teacherId) {
             "INSERT INTO Quizzes (Title, Duration, Course_id, Status) "
             + "VALUES (?, ?, ?, ?)";
 
-        java.sql.PreparedStatement quizPst =
-            con.prepareStatement(quizSQL);
+        try (java.sql.PreparedStatement quizPst =
+                con.prepareStatement(quizSQL)) {
 
-        quizPst.setString(1, quizTitle);
-        quizPst.setInt(2, duration);
-        quizPst.setInt(3, courseId);
-        quizPst.setString(4, "Active");
+            quizPst.setString(1, quizTitle);
+            quizPst.setInt(2, duration);
+            quizPst.setInt(3, courseId);
+            quizPst.setString(4, "Active");
 
-        quizPst.executeUpdate();
-        quizPst.close();
+            quizPst.executeUpdate();
+        }
 
         // Get the new Quiz ID
         int quizId;
@@ -624,7 +665,9 @@ public CreateQuizForm1(int teacherId) {
                  stmt.executeQuery("SELECT last_insert_rowid()")) {
 
             if (!rs.next()) {
-                throw new java.sql.SQLException("Could not get Quiz ID.");
+                throw new java.sql.SQLException(
+                    "Could not get Quiz ID."
+                );
             }
 
             quizId = rs.getInt(1);
@@ -641,22 +684,25 @@ public CreateQuizForm1(int teacherId) {
             "INSERT INTO Options (Question_id, Option_text, Is_correct) "
             + "VALUES (?, ?, ?)";
 
-        for (int i = 0; i < model.getRowCount(); i++) {
+        // Save all questions
+        for (int i = 0; i < quizQuestions.size(); i++) {
 
-            String question = String.valueOf(model.getValueAt(i, 0));
-            String type = String.valueOf(model.getValueAt(i, 1));
+            Question q = quizQuestions.get(i);
 
-            String optionA = String.valueOf(model.getValueAt(i, 2));
-            String optionB = String.valueOf(model.getValueAt(i, 3));
-            String optionC = String.valueOf(model.getValueAt(i, 4));
-            String optionD = String.valueOf(model.getValueAt(i, 5));
+            String question = q.getQuestionText();
+            String type = q.getQuestionType();
 
-            String correctAnswer = String.valueOf(model.getValueAt(i, 6));
-            String modelAnswer = String.valueOf(model.getValueAt(i, 7));
+            String optionA = q.getOptionA();
+            String optionB = q.getOptionB();
+            String optionC = q.getOptionC();
+            String optionD = q.getOptionD();
+
+            String correctAnswer = q.getCorrectAnswer();
+            String modelAnswer = q.getModelAnswer();
 
             String correctAnswerText = "";
 
-            // Determine the actual correct answer text
+            // Determine correct answer text
             if (type.equals("Multiple Choice")) {
 
                 switch (correctAnswer) {
@@ -688,16 +734,16 @@ public CreateQuizForm1(int teacherId) {
             }
 
             // Insert Question
-            java.sql.PreparedStatement questionPst =
-                con.prepareStatement(questionSQL);
+            try (java.sql.PreparedStatement questionPst =
+                    con.prepareStatement(questionSQL)) {
 
-            questionPst.setInt(1, quizId);
-            questionPst.setString(2, question);
-            questionPst.setString(3, type);
-            questionPst.setString(4, correctAnswerText);
+                questionPst.setInt(1, quizId);
+                questionPst.setString(2, question);
+                questionPst.setString(3, type);
+                questionPst.setString(4, correctAnswerText);
 
-            questionPst.executeUpdate();
-            questionPst.close();
+                questionPst.executeUpdate();
+            }
 
             // Get Question ID
             int questionId;
@@ -715,7 +761,7 @@ public CreateQuizForm1(int teacherId) {
                 questionId = rs.getInt(1);
             }
 
-            // Insert MCQ Options
+            // Insert MCQ options
             if (type.equals("Multiple Choice")) {
 
                 String[] options = {
@@ -726,90 +772,108 @@ public CreateQuizForm1(int teacherId) {
 
                 for (int j = 0; j < options.length; j++) {
 
-                    java.sql.PreparedStatement optionPst =
-                        con.prepareStatement(optionSQL);
+                    try (java.sql.PreparedStatement optionPst =
+                            con.prepareStatement(optionSQL)) {
 
-                    optionPst.setInt(1, questionId);
-                    optionPst.setString(2, options[j]);
-                    optionPst.setInt(
-                        3,
-                        letters[j].equals(correctAnswer) ? 1 : 0
-                    );
+                        optionPst.setInt(1, questionId);
+                        optionPst.setString(2, options[j]);
 
-                    optionPst.executeUpdate();
-                    optionPst.close();
+                        optionPst.setInt(
+                            3,
+                            letters[j].equals(correctAnswer) ? 1 : 0
+                        );
+
+                        optionPst.executeUpdate();
+                    }
                 }
-            }
 
-            // Insert True / False Options
-            else if (type.equals("True / False")) {
+            } else if (type.equals("True / False")) {
 
                 String[] options = {"True", "False"};
 
                 for (String option : options) {
 
-                    java.sql.PreparedStatement optionPst =
-                        con.prepareStatement(optionSQL);
+                    try (java.sql.PreparedStatement optionPst =
+                            con.prepareStatement(optionSQL)) {
 
-                    optionPst.setInt(1, questionId);
-                    optionPst.setString(2, option);
-                    optionPst.setInt(
-                        3,
-                        option.equals(correctAnswer) ? 1 : 0
-                    );
+                        optionPst.setInt(1, questionId);
+                        optionPst.setString(2, option);
 
-                    optionPst.executeUpdate();
-                    optionPst.close();
+                        optionPst.setInt(
+                            3,
+                            option.equals(correctAnswer) ? 1 : 0
+                        );
+
+                        optionPst.executeUpdate();
+                    }
                 }
             }
         }
 
         // Commit all changes
         con.commit();
-        con.setAutoCommit(true);
+
+        int savedQuestionsCount = quizQuestions.size();
 
         javax.swing.JOptionPane.showMessageDialog(
             this,
             "Quiz saved successfully!\n"
             + "Quiz ID: " + quizId
             + "\nQuiz Title: " + quizTitle
-            + "\nNumber of Questions: " + model.getRowCount()
+            + "\nNumber of Questions: " + savedQuestionsCount
         );
 
         // Clear form after successful save
         jTextField2.setText("");
         txtDuration.setText("");
         cmbCourse.setSelectedIndex(-1);
+
         model.setRowCount(0);
+        quizQuestions.clear();
 
-    } catch (Exception e) {
+    } catch (java.sql.SQLException e) {
 
-        // Rollback if anything goes wrong
+        // Rollback if an error occurs
         if (con != null) {
             try {
                 con.rollback();
-                con.setAutoCommit(true);
-            } catch (java.sql.SQLException rollbackError) {
-                rollbackError.printStackTrace();
+            } catch (java.sql.SQLException ex) {
+                ex.printStackTrace();
             }
         }
 
         javax.swing.JOptionPane.showMessageDialog(
             this,
-            "Error saving Quiz: " + e.getMessage()
+            "Error saving quiz: " + e.getMessage()
         );
 
         e.printStackTrace();
+
+    } finally {
+
+        // Restore AutoCommit
+        if (con != null) {
+            try {
+                con.setAutoCommit(true);
+            } catch (java.sql.SQLException e) {
+                e.printStackTrace();
+            }
+        }
     }
+
+    
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-         
+
 
     String question = jTextArea1.getText().trim();
 
-    String type = String.valueOf(jComboBox1.getSelectedItem())
-            .replace("-", "").trim();
+    Object selectedType = jComboBox1.getSelectedItem();
+
+    String type = selectedType == null
+            ? ""
+            : selectedType.toString().replace("-", "").trim();
 
     String optionA = jTextField3.getText().trim();
     String optionB = jTextField6.getText().trim();
@@ -819,7 +883,6 @@ public CreateQuizForm1(int teacherId) {
     String correctAnswer = "";
     String modelAnswer = "";
 
-    // Validate Question
     if (question.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(
                 this, "Please enter the question."
@@ -839,16 +902,14 @@ public CreateQuizForm1(int teacherId) {
             return;
         }
 
-        correctAnswer = String.valueOf(
-                jComboBox2.getSelectedItem()
-        );
-
         if (jComboBox2.getSelectedItem() == null) {
             javax.swing.JOptionPane.showMessageDialog(
                     this, "Please select the correct answer."
             );
             return;
         }
+
+        correctAnswer = jComboBox2.getSelectedItem().toString();
     }
 
     // True / False
@@ -861,9 +922,7 @@ public CreateQuizForm1(int teacherId) {
             return;
         }
 
-        correctAnswer = String.valueOf(
-                jComboBox2.getSelectedItem()
-        );
+        correctAnswer = jComboBox2.getSelectedItem().toString();
     }
 
     // Short Answer
@@ -899,22 +958,24 @@ public CreateQuizForm1(int teacherId) {
             modelAnswer
     );
 
-    // Add Question to Table
+    // Store the complete question in the List
+    quizQuestions.add(0, newQuestion);
+
+    // Display only 3 columns in JTable
     javax.swing.table.DefaultTableModel model =
             (javax.swing.table.DefaultTableModel) jTable1.getModel();
 
-    model.addRow(new Object[]{
+    String displayedAnswer = type.equals("Short Answer")
+            ? modelAnswer
+            : correctAnswer;
+
+    model.insertRow(0, new Object[]{
         newQuestion.getQuestionText(),
         newQuestion.getQuestionType(),
-        newQuestion.getOptionA(),
-        newQuestion.getOptionB(),
-        newQuestion.getOptionC(),
-        newQuestion.getOptionD(),
-        newQuestion.getCorrectAnswer(),
-        newQuestion.getModelAnswer()
+        displayedAnswer
     });
 
-    // Clear Question Fields
+    // Clear question fields
     jTextArea1.setText("");
 
     jTextField3.setText("");
@@ -930,7 +991,8 @@ public CreateQuizForm1(int teacherId) {
 
     javax.swing.JOptionPane.showMessageDialog(
             this, "Question added successfully!"
-    ); 
+    );
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed

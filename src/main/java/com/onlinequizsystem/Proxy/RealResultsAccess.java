@@ -16,25 +16,36 @@ public class RealResultsAccess implements ResultsAccess {
 
         List<StudentResult> results = new ArrayList<>();
 
-        String sql =
-            "SELECT u.Name AS StudentName, " +
-            "r.Score, " +
-            "CASE " +
-            "WHEN COALESCE(SUM(qn.Marks), 0) > 0 " +
-            "THEN r.Score * 100.0 / SUM(qn.Marks) " +
-            "ELSE 0 END AS Percentage, " +
-            "r.Submission_date AS ResultDate " +
-            "FROM Results r " +
-            "JOIN Users u ON r.Student_id = u.User_id " +
-            "JOIN Quizzes q ON r.Quiz_id = q.Quiz_id " +
-            "JOIN Courses c ON q.Course_id = c.Course_id " +
-            "LEFT JOIN Questions qn ON q.Quiz_id = qn.Quiz_id " +
-            "WHERE c.Teacher_id = ? " +
-            "AND q.Quiz_id = ? " +
-            "AND (? = 0 OR r.Student_id = ?) " +
-            "AND LOWER(TRIM(u.Role)) = 'student' " +
-            "GROUP BY r.Result_id, u.Name, r.Score, r.Submission_date " +
-            "ORDER BY r.Submission_date DESC";
+        
+String sql =
+    "SELECT u.Name AS StudentName, " +
+    "r.Score, " +
+
+    "CASE " +
+    "WHEN COALESCE(SUM(qn.Marks), 0) > 0 " +
+    "THEN r.Score * 100.0 / SUM(qn.Marks) " +
+
+    "WHEN COUNT(qn.Question_id) > 0 " +
+    "THEN r.Score * 100.0 / COUNT(qn.Question_id) " +
+
+    "ELSE 0 END AS Percentage, " +
+
+    "r.Submission_date AS ResultDate " +
+
+    "FROM Results r " +
+    "JOIN Users u ON r.Student_id = u.User_id " +
+    "JOIN Quizzes q ON r.Quiz_id = q.Quiz_id " +
+    "JOIN Courses c ON q.Course_id = c.Course_id " +
+    "LEFT JOIN Questions qn ON q.Quiz_id = qn.Quiz_id " +
+
+    "WHERE c.Teacher_id = ? " +
+    "AND q.Quiz_id = ? " +
+    "AND (? = 0 OR r.Student_id = ?) " +
+    "AND LOWER(TRIM(u.Role)) = 'student' " +
+
+    "GROUP BY r.Result_id, u.Name, r.Score, r.Submission_date " +
+    "ORDER BY r.Submission_date DESC";
+
 
         Connection con = DatabaseConnection.getInstance().getConnection();
 

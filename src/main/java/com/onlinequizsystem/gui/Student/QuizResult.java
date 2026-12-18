@@ -33,7 +33,7 @@ public class QuizResult extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
+        Result = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jPanel5 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
@@ -96,8 +96,8 @@ public class QuizResult extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(243, 234, 251));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel4.setText("0");
+        Result.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Result.setText("0%");
 
         jSeparator1.setForeground(new java.awt.Color(102, 0, 102));
 
@@ -106,7 +106,7 @@ public class QuizResult extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jLabel7.setText("Your Score");
 
-        Score.setText("0/0");
+        Score.setText("   0/0");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -114,12 +114,12 @@ public class QuizResult extends javax.swing.JFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(84, 84, 84)
-                .addComponent(jLabel7)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(Score, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel7))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(Score, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(100, 100, 100))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -258,14 +258,14 @@ public class QuizResult extends javax.swing.JFrame {
                                 .addGap(294, 294, 294)
                                 .addComponent(jLabel13))
                             .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addGap(343, 343, 343)
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addGap(16, 16, 16)
                                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 703, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(227, 227, 227)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(334, 334, 334)
+                        .addComponent(Result, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -274,7 +274,7 @@ public class QuizResult extends javax.swing.JFrame {
                 .addGap(27, 27, 27)
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel4)
+                .addComponent(Result)
                 .addGap(27, 27, 27)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
@@ -284,7 +284,7 @@ public class QuizResult extends javax.swing.JFrame {
                                 .addGap(41, 41, 41)
                                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(54, 54, 54)
+                        .addGap(33, 33, 33)
                         .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
@@ -384,6 +384,7 @@ public class QuizResult extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel CorrectAnswers;
     private javax.swing.JLabel QuestionsNum;
+    private javax.swing.JLabel Result;
     private javax.swing.JLabel Score;
     private javax.swing.JLabel WrongAnswers;
     private javax.swing.JButton jButton1;
@@ -391,7 +392,6 @@ public class QuizResult extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
@@ -421,18 +421,15 @@ private java.sql.Connection connection() {
 
 // Load result from database
 
+
 private void loadResult() {
 
     String sql =
-        "SELECT r.Score, " +
+        "SELECT r.Result_id, " +
 
         // Total number of questions
         "(SELECT COUNT(*) FROM Questions q " +
         " WHERE q.Quiz_id = r.Quiz_id) AS TotalQuestions, " +
-
-        // Total marks of the quiz
-        "(SELECT IFNULL(SUM(q.Marks), 0) FROM Questions q " +
-        " WHERE q.Quiz_id = r.Quiz_id) AS TotalPoints, " +
 
         // Number of answered questions
         "(SELECT COUNT(*) FROM Questions q " +
@@ -481,8 +478,9 @@ private void loadResult() {
         "FROM Results r " +
         "WHERE r.Result_id = ? AND r.Student_id = ?";
 
-    try (java.sql.Connection conn = connection();
-         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+    java.sql.Connection conn = connection();
+
+try (java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
 
         pst.setInt(1, resultId);
         pst.setInt(2, studentId);
@@ -491,46 +489,61 @@ private void loadResult() {
 
             if (rs.next()) {
 
-                int score = rs.getInt("Score");
-                int totalQuestions = rs.getInt("TotalQuestions");
-                int totalPoints = rs.getInt("TotalPoints");
-                int answered = rs.getInt("AnsweredQuestions");
-                int correct = rs.getInt("CorrectAnswers");
+                int totalQuestions =
+                    rs.getInt("TotalQuestions");
+
+                int answered =
+                    rs.getInt("AnsweredQuestions");
+
+                int correct =
+                    rs.getInt("CorrectAnswers");
 
                 // Calculate wrong and unanswered answers
                 int wrong = answered - correct;
                 int unanswered = totalQuestions - answered;
 
                 // Calculate percentage
-                int percentage = totalPoints > 0
-                        ? (score * 100) / totalPoints
-                        : 0;
+                int percentage = totalQuestions > 0
+                    ? (int) Math.round(
+                        (correct * 100.0) / totalQuestions
+                    )
+                    : 0;
 
-                // Connect database values to GUI labels
-                jLabel4.setText(percentage + "%");
+                // Display percentage in Result label
+                Result.setText(percentage + "%");
 
-                Score.setText(score + "/" + totalPoints);
+                // Display correct answers / total questions
+                Score.setText(correct + "/" + totalQuestions);
 
+                // Display total questions
                 QuestionsNum.setText(
-                        String.valueOf(totalQuestions)
+                    String.valueOf(totalQuestions)
                 );
 
+                // Display correct answers
                 CorrectAnswers.setText(
-                        String.valueOf(correct)
+                    String.valueOf(correct)
                 );
 
+                // Display wrong answers
                 WrongAnswers.setText(
-                        String.valueOf(wrong)
+                    String.valueOf(wrong)
                 );
 
-                // Unanswered is calculated but not displayed
-                System.out.println("Unanswered Questions: " + unanswered);
+                System.out.println("Result ID: " + resultId);
+                System.out.println("Student ID: " + studentId);
+                System.out.println("Total Questions: " + totalQuestions);
+                System.out.println("Answered: " + answered);
+                System.out.println("Correct: " + correct);
+                System.out.println("Wrong: " + wrong);
+                System.out.println("Unanswered: " + unanswered);
+                System.out.println("Percentage: " + percentage + "%");
 
             } else {
 
                 javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Result not found."
+                    this,
+                    "Result not found for this student."
                 );
             }
         }
@@ -538,12 +551,13 @@ private void loadResult() {
     } catch (java.sql.SQLException e) {
 
         javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "Error loading result: " + e.getMessage()
+            this,
+            "Error loading result: " + e.getMessage()
         );
 
         e.printStackTrace();
     }
 }
+
 
 }
